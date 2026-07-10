@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             email: '',
@@ -84,8 +84,8 @@
                 if (response.data.code === 200) {
                     Swal.fire({
                         icon: 'success',
-                        title: 'Register Successful',
-                        text: 'Please check your email. You are being redirected...',
+                        title: 'تم التسجيل بنجاح',
+                        text: 'يرجى التحقق من بريدك الإلكتروني. جاري تحويلك...',
                         timer: 2000,
                         showConfirmButton: false
                     });
@@ -96,17 +96,17 @@
                 } else {
                     Swal.fire({
                         icon: 'error',
-                        title: 'Register Failed',
-                        text: response.data.message || 'Please check your data.',
-                        confirmButtonText: 'Try Again'
+                        title: 'فشل التسجيل',
+                        text: response.data.message || 'يرجى التحقق من صحة البيانات.',
+                        confirmButtonText: 'حاول مرة أخرى'
                     });
                 }
             } catch (error) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'An Error Occurred',
-                    text: error.response?.data?.message || 'Please try again.',
-                    confirmButtonText: 'OK'
+                    title: 'حدث خطأ',
+                    text: error.response?.data?.message || 'يرجى المحاولة مرة أخرى.',
+                    confirmButtonText: 'موافق'
                 });
             } finally {
                 state.isSubmitting = false;

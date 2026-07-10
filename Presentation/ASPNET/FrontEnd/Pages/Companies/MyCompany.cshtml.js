@@ -107,17 +107,17 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'name', headerText: 'Name', width: 150, minWidth: 150 },
+                        { field: 'name', headerText: 'الاسم', width: 150, minWidth: 150 },
                         { field: 'currency', headerText: 'Currency', width: 150, minWidth: 150 },
-                        { field: 'street', headerText: 'Street', width: 150, minWidth: 150 },
+                        { field: 'street', headerText: 'الشارع', width: 150, minWidth: 150 },
                         { field: 'phoneNumber', headerText: 'Phone#', width: 150, minWidth: 150 },
                         { field: 'emailAddress', headerText: 'Email', width: 150, minWidth: 150 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
                         { type: 'Separator' },
                     ],
                     beforeDataBound: () => { },

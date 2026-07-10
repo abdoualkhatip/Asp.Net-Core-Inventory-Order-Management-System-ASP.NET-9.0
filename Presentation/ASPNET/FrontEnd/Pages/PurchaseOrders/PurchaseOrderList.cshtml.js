@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -48,19 +48,19 @@
             let isValid = true;
 
             if (!state.orderDate) {
-                state.errors.orderDate = 'Order date is required.';
+                state.errors.orderDate = 'تاريخ الأمر مطلوب.';
                 isValid = false;
             }
             if (!state.vendorId) {
-                state.errors.vendorId = 'Vendor is required.';
+                state.errors.vendorId = 'المورد مطلوب.';
                 isValid = false;
             }
             if (!state.taxId) {
-                state.errors.taxId = 'Tax is required.';
+                state.errors.taxId = 'الضريبة مطلوبة.';
                 isValid = false;
             }
             if (!state.orderStatus) {
-                state.errors.orderStatus = 'Order status is required.';
+                state.errors.orderStatus = 'حالة الأمر مطلوبة.';
                 isValid = false;
             }
 
@@ -266,7 +266,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Purchase Order';
+                            state.mainTitle = 'تعديل أمر الشراء';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.number = response?.data?.content?.data.number ?? '';
                             state.orderDate = response?.data?.content?.data.orderDate ? new Date(response.data.content.data.orderDate) : null;
@@ -281,15 +281,15 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 1000,
                                 showConfirmButton: false
                             });
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -302,17 +302,17 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -334,8 +334,8 @@
                     vendorListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.vendorListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select a Vendor',
-                        filterBarPlaceholder: 'Search',
+                        placeholder: 'اختر المورد',
+                        filterBarPlaceholder: 'بحث',
                         sortOrder: 'Ascending',
                         allowFiltering: true,
                         filtering: (e) => {
@@ -368,7 +368,7 @@
                     taxListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.taxListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select a Tax',
+                        placeholder: 'اختر الضريبة',
                         change: async (e) => {
                             state.taxId = e.value;
                             if (e.isInteracted && taxListLookup.trackingChange) {
@@ -393,7 +393,7 @@
                     purchaseOrderStatusListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.purchaseOrderStatusListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select an Order Status',
+                        placeholder: 'اختر حالة الأمر',
                         change: (e) => {
                             state.orderStatus = e.value;
                         }
@@ -497,24 +497,37 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'number', headerText: 'Number', width: 150, minWidth: 150 },
-                        { field: 'orderDate', headerText: 'PO Date', width: 150, format: 'yyyy-MM-dd' },
-                        { field: 'vendorName', headerText: 'Vendor', width: 200, minWidth: 200 },
-                        { field: 'orderStatusName', headerText: 'Status', width: 150, minWidth: 150 },
-                        { field: 'taxName', headerText: 'Tax', width: 150, minWidth: 150 },
-                        { field: 'afterTaxAmount', headerText: 'Total Amount', width: 150, minWidth: 150, format: 'N2' },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
+                        { field: 'orderDate', headerText: 'تاريخ الأمر', width: 150, format: 'yyyy-MM-dd' },
+                        { field: 'vendorName', headerText: 'المورد', width: 200, minWidth: 200 },
+                        { field: 'orderStatusName', headerText: 'الحالة', width: 150, minWidth: 150 },
+                        { field: 'taxName', headerText: 'الضريبة', width: 150, minWidth: 150 },
+                        { field: 'afterTaxAmount', headerText: 'المبلغ الإجمالي', width: 150, minWidth: 150, format: 'N2' },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
-                        { text: 'Print PDF', tooltipText: 'Print PDF', id: 'PrintPDFCustom' },
+                        { text: 'طباعة PDF', tooltipText: 'طباعة PDF', id: 'PrintPDFCustom' },
                     ],
                     beforeDataBound: () => { },
+                    queryCellInfo: (args) => {
+                        if (args.column.field === 'orderStatusName') {
+                            if (args.data.orderStatusName === 'Draft') {
+                                args.cell.innerHTML = '<span class="badge bg-secondary">Draft</span>';
+                            } else if (args.data.orderStatusName === 'Confirmed') {
+                                args.cell.innerHTML = '<span class="badge bg-success">Confirmed</span>';
+                            } else if (args.data.orderStatusName === 'Cancelled') {
+                                args.cell.innerHTML = '<span class="badge bg-danger">Cancelled</span>';
+                            } else {
+                                args.cell.innerHTML = '<span class="badge bg-primary">' + args.data.orderStatusName + '</span>';
+                            }
+                        }
+                    },
                     dataBound: function () {
                         mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom', 'PrintPDFCustom'], false);
                         mainGrid.obj.autoFitColumns(['number', 'orderDate', 'vendorName', 'orderStatusName', 'taxName', 'afterTaxAmount', 'createdAtUtc']);
@@ -546,7 +559,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Purchase Order';
+                            state.mainTitle = 'إضافة أمر شراء';
                             resetFormState();
                             state.secondaryData = [];
                             secondaryGrid.refresh();
@@ -558,7 +571,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Purchase Order';
+                                state.mainTitle = 'تعديل أمر الشراء';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.orderDate = selectedRecord.orderDate ? new Date(selectedRecord.orderDate) : null;
@@ -580,7 +593,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Purchase Order?';
+                                state.mainTitle = 'حذف أمر الشراء؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.orderDate = selectedRecord.orderDate ? new Date(selectedRecord.orderDate) : null;
@@ -642,7 +655,7 @@
                         },
                         {
                             field: 'productId',
-                            headerText: 'Product',
+                            headerText: 'المنتج',
                             width: 250,
                             validationRules: { required: true },
                             disableHtmlEncode: false,
@@ -689,7 +702,7 @@
                                                 }
                                             }
                                         },
-                                        placeholder: 'Select a Product',
+                                        placeholder: 'اختر المنتج',
                                         floatLabelType: 'Never'
                                     });
                                     productObj.appendTo(args.element);
@@ -698,7 +711,7 @@
                         },
                         {
                             field: 'unitPrice',
-                            headerText: 'Unit Price',
+                            headerText: 'سعر الوحدة',
                             width: 200, validationRules: { required: true }, type: 'number', format: 'N2', textAlign: 'Right',
                             edit: {
                                 create: () => {
@@ -727,7 +740,7 @@
                         },
                         {
                             field: 'quantity',
-                            headerText: 'Quantity',
+                            headerText: 'الكمية',
                             width: 200,
                             validationRules: {
                                 required: true,
@@ -763,7 +776,7 @@
                         },
                         {
                             field: 'total',
-                            headerText: 'Total',
+                            headerText: 'الإجمالي',
                             width: 200, validationRules: { required: false }, type: 'number', format: 'N2', textAlign: 'Right',
                             edit: {
                                 create: () => {
@@ -787,7 +800,7 @@
                         },
                         {
                             field: 'productNumber',
-                            headerText: 'Product Number',
+                            headerText: 'رقم المنتج',
                             allowEditing: false,
                             width: 180,
                             edit: {
@@ -835,23 +848,23 @@
                     toolbar: [
                         'ExcelExport',
                         { type: 'Separator' },
-                        'Add', 'Edit', 'Delete', 'Update', 'Cancel',
+                        'إضافة', 'تعديل', 'حذف', 'Update', 'Cancel',
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () { },
                     excelExportComplete: () => { },
                     rowSelected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowDeselected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowSelecting: () => {
@@ -876,7 +889,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -892,7 +905,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -908,7 +921,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
+                                title: 'تم الحذف بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });

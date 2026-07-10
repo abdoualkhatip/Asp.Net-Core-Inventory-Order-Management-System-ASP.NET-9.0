@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: []
@@ -56,14 +56,14 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'vendorName', headerText: 'Vendor', width: 200, minWidth: 200 },
-                        { field: 'purchaseOrderNumber', headerText: 'PurchaseOrder', width: 200, minWidth: 200 },
-                        { field: 'productNumber', headerText: 'Product Number', width: 200, minWidth: 200 },
-                        { field: 'productName', headerText: 'Product Name', width: 200, minWidth: 200 },
-                        { field: 'unitPrice', headerText: 'Unit Price', width: 150, minWidth: 150, format: 'N2' },
-                        { field: 'quantity', headerText: 'Quantity', width: 150, minWidth: 150 },
-                        { field: 'total', headerText: 'Total', width: 150, minWidth: 150, format: 'N2' },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'vendorName', headerText: 'المورد', width: 200, minWidth: 200 },
+                        { field: 'purchaseOrderNumber', headerText: 'أمر الشراء', width: 200, minWidth: 200 },
+                        { field: 'productNumber', headerText: 'رقم المنتج', width: 200, minWidth: 200 },
+                        { field: 'productName', headerText: 'اسم المنتج', width: 200, minWidth: 200 },
+                        { field: 'unitPrice', headerText: 'سعر الوحدة', width: 150, minWidth: 150, format: 'N2' },
+                        { field: 'quantity', headerText: 'الكمية', width: 150, minWidth: 150 },
+                        { field: 'total', headerText: 'الإجمالي', width: 150, minWidth: 150, format: 'N2' },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     aggregates: [
                         {
@@ -71,7 +71,7 @@
                                 {
                                     type: 'Sum',
                                     field: 'total',
-                                    groupCaptionTemplate: 'Total: ${Sum}',
+                                    groupCaptionTemplate: 'الإجمالي: ${Sum}',
                                     format: 'N2'
                                 }
                             ]

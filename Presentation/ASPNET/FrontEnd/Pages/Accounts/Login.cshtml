@@ -1,4 +1,4 @@
-﻿@page
+@page
 @{
     ViewData["Title"] = "Login";
 }
@@ -6,7 +6,7 @@
 <div id="app" class="container-fluid" v-cloak>
 
     <div class="card-body login-card-body">
-        <p class="login-box-msg">@ViewData["Title"]</p>
+        <p class="login-box-msg">تسجيل الدخول</p>
 
         <form v-on:submit.prevent="handleSubmit">
             <div class="input-group mb-3">
@@ -14,7 +14,7 @@
                        name="Email"
                        type="email"
                        class="form-control"
-                       placeholder="name@example.com"
+                       placeholder="البريد الإلكتروني"
                        v-model="state.email"
                        v-on:input="state.errors.email = ''">
                 <div class="input-group-append">
@@ -29,7 +29,7 @@
                        name="Password"
                        type="password"
                        class="form-control"
-                       placeholder="Password"
+                       placeholder="كلمة المرور"
                        v-model="state.password"
                        v-on:input="state.errors.password = ''">
                 <div class="input-group-append">
@@ -44,7 +44,7 @@
                     <div class="icheck-primary">
                         <input type="checkbox">
                         <label for="remember">
-                            Remember Me
+                            تذكرني
                         </label>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                               v-if="state.isSubmitting"
                               role="status"
                               aria-hidden="true"></span>
-                        <span>{{ state.isSubmitting ? '...' : 'Log In' }}</span>
+                        <span>{{ state.isSubmitting ? '...' : 'دخول' }}</span>
                     </button>
                 </div>
                 <!-- /.col -->
@@ -65,21 +65,21 @@
         </form>
 
         <div class="social-auth-links text-center mb-3">
-            <p>- OR -</p>
+            <p>- أو -</p>
             <a href="#" class="btn btn-block btn-primary">
-                <i class="fab fa-facebook mr-2"></i> Sign in using Facebook
+                <i class="fab fa-facebook mr-2"></i> الدخول باستخدام فيسبوك
             </a>
             <a href="#" class="btn btn-block btn-danger">
-                <i class="fab fa-google-plus mr-2"></i> Sign in using Google+
+                <i class="fab fa-google-plus mr-2"></i> الدخول باستخدام جوجل
             </a>
         </div>
         <!-- /.social-auth-links -->
 
         <p class="mb-1">
-            <a asp-page="/Accounts/ForgotPassword">Forgot Password</a>
+            <a asp-page="/Accounts/ForgotPassword">هل نسيت كلمة المرور؟</a>
         </p>
         <p class="mb-0">
-            <a asp-page="/Accounts/Register" class="text-center">Register a new membership</a>
+            <a asp-page="/Accounts/Register" class="text-center">تسجيل عضوية جديدة</a>
         </p>
     </div>
 

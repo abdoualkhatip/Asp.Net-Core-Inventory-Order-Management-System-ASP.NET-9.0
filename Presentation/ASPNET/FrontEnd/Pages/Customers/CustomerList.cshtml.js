@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -376,7 +376,7 @@
             obj: null,
             create: () => {
                 emailAddressText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Email Address',
+                    placeholder: 'أدخل البريد الإلكتروني',
                 });
                 emailAddressText.obj.appendTo(emailAddressRef.value);
             },
@@ -667,7 +667,7 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
-                                text: 'Form will be closed...',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -678,8 +678,8 @@
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -774,23 +774,23 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'number', headerText: 'Number', width: 150, minWidth: 150 },
-                        { field: 'name', headerText: 'Name', width: 200, minWidth: 200 },
-                        { field: 'customerGroupName', headerText: 'Group', width: 200, minWidth: 200 },
-                        { field: 'customerCategoryName', headerText: 'Category', width: 200, minWidth: 200 },
-                        { field: 'street', headerText: 'Street', width: 200, minWidth: 200 },
-                        { field: 'phoneNumber', headerText: 'Phone', width: 200, minWidth: 200 },
-                        { field: 'emailAddress', headerText: 'Email', width: 200, minWidth: 200 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
+                        { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
+                        { field: 'customerGroupName', headerText: 'المجموعة', width: 200, minWidth: 200 },
+                        { field: 'customerCategoryName', headerText: 'الفئة', width: 200, minWidth: 200 },
+                        { field: 'street', headerText: 'الشارع', width: 200, minWidth: 200 },
+                        { field: 'phoneNumber', headerText: 'الهاتف', width: 200, minWidth: 200 },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 150, minWidth: 150 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 200, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
-                        { text: 'Manage Contact', tooltipText: 'Manage Contact', id: 'ManageContactCustom' },
+                        { text: 'إدارة جهات الاتصال', tooltipText: 'Manage Contact', id: 'ManageContactCustom' },
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
@@ -833,7 +833,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Customer';
+                                state.mainTitle = 'تعديل العميل';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';
@@ -863,7 +863,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Customer?';
+                                state.mainTitle = 'حذف العميل؟';
                                 state.id = selectedRecord.id ?? '';
                                 mainModal.obj.show();
                             }
@@ -873,7 +873,7 @@
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
                                 state.id = selectedRecord.id ?? '';
-                                state.manageContactTitle = 'Manage Contact';
+                                state.manageContactTitle = 'إدارة جهات الاتصال';
                                 await methods.populateSecondaryData(state.id);
                                 secondaryGrid.refresh();
                                 manageContactModal.obj.show();
@@ -935,34 +935,34 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'name', headerText: 'Name', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'jobTitle', headerText: 'Job Title', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'phoneNumber', headerText: 'Phone', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'emailAddress', headerText: 'Email', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'description', headerText: 'Description', width: 400, minWidth: 400 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'jobTitle', headerText: 'المسمى الوظيفي', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'phoneNumber', headerText: 'الهاتف', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'description', headerText: 'الوصف', width: 400, minWidth: 400 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
-                        'ExcelExport', 'Add', 'Edit', 'Delete', 'Update', 'Cancel', 'Search'
+                        'ExcelExport', 'إضافة', 'تعديل', 'حذف', 'Update', 'Cancel', 'Search'
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
-                        secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                        secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         secondaryGrid.obj.autoFitColumns(['name', 'jobTitle', 'phoneNumber', 'emailAddress', 'description', 'createdAtUtc']);
                     },
                     excelExportComplete: () => { },
                     rowSelected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         }
                     },
                     rowDeselected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         }
                     },
                     rowSelecting: () => {
@@ -980,7 +980,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -993,7 +993,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Update Successful',
+                                title: 'تم التعديل بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -1006,7 +1006,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
+                                title: 'تم الحذف بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });

@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -42,15 +42,15 @@
             let isValid = true;
 
             if (!state.receiveDate) {
-                state.errors.receiveDate = 'Receive date is required.';
+                state.errors.receiveDate = 'تاريخ الاستلام مطلوب.';
                 isValid = false;
             }
             if (!state.purchaseOrderId) {
-                state.errors.purchaseOrderId = 'Purchase Order is required.';
+                state.errors.purchaseOrderId = 'أمر الشراء مطلوب.';
                 isValid = false;
             }
             if (!state.status) {
-                state.errors.status = 'Status is required.';
+                state.errors.status = 'الحالة مطلوبة.';
                 isValid = false;
             }
 
@@ -77,7 +77,7 @@
             obj: null,
             create: () => {
                 receiveDatePicker.obj = new ej.calendars.DatePicker({
-                    placeholder: 'Select Date',
+                    placeholder: 'اختر التاريخ',
                     format: 'yyyy-MM-dd',
                     value: state.receiveDate ? new Date(state.receiveDate) : null,
                     change: (e) => {
@@ -118,8 +118,8 @@
                     purchaseOrderListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.purchaseOrderListLookupData,
                         fields: { value: 'id', text: 'number' },
-                        placeholder: 'Select Purchase Order',
-                        filterBarPlaceholder: 'Search',
+                        placeholder: 'اختر أمر الشراء',
+                        filterBarPlaceholder: 'بحث',
                         sortOrder: 'Ascending',
                         allowFiltering: true,
                         filtering: (e) => {
@@ -159,7 +159,7 @@
                     goodsReceiveStatusListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.goodsReceiveStatusListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select Status',
+                        placeholder: 'اختر الحالة',
                         allowFiltering: false,
                         change: (e) => {
                             state.status = e.value;
@@ -377,7 +377,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -385,8 +385,8 @@
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -399,18 +399,18 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
 
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -476,22 +476,35 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'number', headerText: 'Number', width: 150, minWidth: 150 },
-                        { field: 'receiveDate', headerText: 'Receive Date', width: 150, format: 'yyyy-MM-dd' },
-                        { field: 'purchaseOrderNumber', headerText: 'Purchase Order', width: 150, minWidth: 150 },
-                        { field: 'statusName', headerText: 'Status', width: 150, minWidth: 150 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
+                        { field: 'receiveDate', headerText: 'تاريخ الاستلام', width: 150, format: 'yyyy-MM-dd' },
+                        { field: 'purchaseOrderNumber', headerText: 'أمر الشراء', width: 150, minWidth: 150 },
+                        { field: 'statusName', headerText: 'الحالة', width: 150, minWidth: 150 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
-                        { text: 'Print PDF', tooltipText: 'Print PDF', id: 'PrintPDFCustom' },
+                        { text: 'طباعة PDF', tooltipText: 'طباعة PDF', id: 'PrintPDFCustom' },
                     ],
                     beforeDataBound: () => { },
+                    queryCellInfo: (args) => {
+                        if (args.column.field === 'statusName') {
+                            if (args.data.statusName === 'Draft') {
+                                args.cell.innerHTML = '<span class="badge bg-secondary">Draft</span>';
+                            } else if (args.data.statusName === 'Confirmed') {
+                                args.cell.innerHTML = '<span class="badge bg-success">Confirmed</span>';
+                            } else if (args.data.statusName === 'Cancelled') {
+                                args.cell.innerHTML = '<span class="badge bg-danger">Cancelled</span>';
+                            } else {
+                                args.cell.innerHTML = '<span class="badge bg-primary">' + args.data.statusName + '</span>';
+                            }
+                        }
+                    },
                     dataBound: function () {
                         mainGrid.obj.toolbarModule.enableItems(['EditCustom', 'DeleteCustom', 'PrintPDFCustom'], false);
                         mainGrid.obj.autoFitColumns(['number', 'receiveDate', 'purchaseOrderNumber', 'statusName', 'createdAtUtc']);
@@ -523,7 +536,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Goods Receive';
+                            state.mainTitle = 'إضافة استلام بضائع';
                             resetFormState();
                             state.showComplexDiv = false;
                             mainModal.obj.show();
@@ -533,7 +546,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Goods Receive';
+                                state.mainTitle = 'تعديل استلام البضائع';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.receiveDate = selectedRecord.receiveDate ? new Date(selectedRecord.receiveDate) : null;
@@ -551,7 +564,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Goods Receive?';
+                                state.mainTitle = 'حذف استلام البضائع؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.receiveDate = selectedRecord.receiveDate ? new Date(selectedRecord.receiveDate) : null;
@@ -610,7 +623,7 @@
                         },
                         {
                             field: 'warehouseId',
-                            headerText: 'Warehouse',
+                            headerText: 'المستودع',
                             width: 250,
                             validationRules: { required: true },
                             disableHtmlEncode: false,
@@ -635,7 +648,7 @@
                                         dataSource: state.warehouseListLookupData,
                                         fields: { value: 'id', text: 'name' },
                                         value: args.rowData.warehouseId,
-                                        placeholder: 'Select a Warehouse',
+                                        placeholder: 'اختر المستودع',
                                         floatLabelType: 'Never'
                                     });
                                     warehouseObj.appendTo(args.element);
@@ -644,7 +657,7 @@
                         },
                         {
                             field: 'productId',
-                            headerText: 'Product',
+                            headerText: 'المنتج',
                             width: 250,
                             validationRules: { required: true },
                             disableHtmlEncode: false,
@@ -674,7 +687,7 @@
                                                 movementObj.value = 1;
                                             }
                                         },
-                                        placeholder: 'Select a Product',
+                                        placeholder: 'اختر المنتج',
                                         floatLabelType: 'Never'
                                     });
                                     productObj.appendTo(args.element);
@@ -683,13 +696,13 @@
                         },
                         {
                             field: 'movement',
-                            headerText: 'Movement',
+                            headerText: 'الحركة',
                             width: 200,
                             validationRules: {
                                 required: true,
                                 custom: [(args) => {
                                     return args['value'] > 0;
-                                }, 'Must be a positive number and not zero']
+                                }, 'يجب أن يكون رقماً موجباً وليس صفراً']
                             },
                             type: 'number',
                             format: 'N2', textAlign: 'Right',
@@ -716,23 +729,23 @@
                     toolbar: [
                         'ExcelExport',
                         { type: 'Separator' },
-                        'Add', 'Edit', 'Delete', 'Update', 'Cancel',
+                        'إضافة', 'تعديل', 'حذف', { text: 'تحديث', id: 'Update' }, { text: 'إلغاء', id: 'Cancel' },
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () { },
                     excelExportComplete: () => { },
                     rowSelected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowDeselected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowSelecting: () => {
@@ -754,24 +767,24 @@
                                 if (response.data.code === 200) {
                                     Swal.fire({
                                         icon: 'success',
-                                        title: 'Save Successful',
+                                        title: 'تم الحفظ بنجاح',
                                         timer: 2000,
                                         showConfirmButton: false
                                     });
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Save Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل الحفظ',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }
@@ -783,24 +796,24 @@
                                 if (response.data.code === 200) {
                                     Swal.fire({
                                         icon: 'success',
-                                        title: 'Update Successful',
+                                        title: 'تم التحديث بنجاح',
                                         timer: 2000,
                                         showConfirmButton: false
                                     });
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Update Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل التحديث',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }
@@ -812,24 +825,24 @@
                                 if (response.data.code === 200) {
                                     Swal.fire({
                                         icon: 'success',
-                                        title: 'Delete Successful',
+                                        title: 'تم الحذف بنجاح',
                                         timer: 2000,
                                         showConfirmButton: false
                                     });
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Delete Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل الحذف',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }

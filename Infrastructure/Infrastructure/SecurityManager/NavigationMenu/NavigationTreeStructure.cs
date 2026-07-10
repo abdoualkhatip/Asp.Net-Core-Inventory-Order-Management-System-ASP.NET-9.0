@@ -1,4 +1,4 @@
-﻿using Application.Common.Services.SecurityManager;
+using Application.Common.Services.SecurityManager;
 using System.Text.Json;
 
 namespace Infrastructure.SecurityManager.NavigationMenu;
@@ -23,246 +23,246 @@ public static class NavigationTreeStructure
     [
         {
             "URL": "#",
-            "Name": "Dashboards",
+            "Name": "لوحات القيادة",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/Dashboards/DefaultDashboard",
-                    "Name": "Default",
+                    "Name": "الرئيسية",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Sales",
+            "Name": "المبيعات",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/CustomerGroups/CustomerGroupList",
-                    "Name": "Customer Group",
+                    "Name": "مجموعات العملاء",
                     "IsModule": false
                 },
                 {
                     "URL": "/CustomerCategories/CustomerCategoryList",
-                    "Name": "Customer Category",
+                    "Name": "تصنيفات العملاء",
                     "IsModule": false
                 },
                 {
                     "URL": "/Customers/CustomerList",
-                    "Name": "Customer",
+                    "Name": "العملاء",
                     "IsModule": false
                 },
                 {
                     "URL": "/CustomerContacts/CustomerContactList",
-                    "Name": "Customer Contact",
+                    "Name": "جهات اتصال العملاء",
                     "IsModule": false
                 },
                 {
                     "URL": "/SalesOrders/SalesOrderList",
-                    "Name": "Sales Order",
+                    "Name": "طلبات البيع",
                     "IsModule": false
                 },
                 {
                     "URL": "/SalesReports/SalesReportList",
-                    "Name": "Sales Report",
+                    "Name": "تقارير المبيعات",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Purchase",
+            "Name": "المشتريات",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/VendorGroups/VendorGroupList",
-                    "Name": "Vendor Group",
+                    "Name": "مجموعات الموردين",
                     "IsModule": false
                 },
                 {
                     "URL": "/VendorCategories/VendorCategoryList",
-                    "Name": "Vendor Category",
+                    "Name": "تصنيفات الموردين",
                     "IsModule": false
                 },
                 {
                     "URL": "/Vendors/VendorList",
-                    "Name": "Vendor",
+                    "Name": "الموردين",
                     "IsModule": false
                 },
                 {
                     "URL": "/VendorContacts/VendorContactList",
-                    "Name": "Vendor Contact",
+                    "Name": "جهات اتصال الموردين",
                     "IsModule": false
                 },
                 {
                     "URL": "/PurchaseOrders/PurchaseOrderList",
-                    "Name": "Purchase Order",
+                    "Name": "طلبات الشراء",
                     "IsModule": false
                 },
                 {
                     "URL": "/PurchaseReports/PurchaseReportList",
-                    "Name": "Purchase Report",
+                    "Name": "تقارير المشتريات",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Inventory",
+            "Name": "المخزون",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/UnitMeasures/UnitMeasureList",
-                    "Name": "Unit Measure",
+                    "Name": "وحدات القياس",
                     "IsModule": false
                 },
                 {
                     "URL": "/ProductGroups/ProductGroupList",
-                    "Name": "Product Group",
+                    "Name": "مجموعات المنتجات",
                     "IsModule": false
                 },
                 {
                     "URL": "/Products/ProductList",
-                    "Name": "Product",
+                    "Name": "المنتجات",
                     "IsModule": false
                 },
                 {
                     "URL": "/Warehouses/WarehouseList",
-                    "Name": "Warehouse",
+                    "Name": "المستودعات",
                     "IsModule": false
                 },
                 {
                     "URL": "/DeliveryOrders/DeliveryOrderList",
-                    "Name": "Delivery Order",
+                    "Name": "أوامر التسليم",
                     "IsModule": false
                 },
                 {
                     "URL": "/SalesReturns/SalesReturnList",
-                    "Name": "Sales Return",
+                    "Name": "مرتجعات المبيعات",
                     "IsModule": false
                 },
                 {
                     "URL": "/GoodsReceives/GoodsReceiveList",
-                    "Name": "Goods Receive",
+                    "Name": "استلام البضائع",
                     "IsModule": false
                 },
                 {
                     "URL": "/PurchaseReturns/PurchaseReturnList",
-                    "Name": "Purchase Return",
+                    "Name": "مرتجعات المشتريات",
                     "IsModule": false
                 },
                 {
                     "URL": "/TransferOuts/TransferOutList",
-                    "Name": "Transfer Out",
+                    "Name": "صرف مخزني",
                     "IsModule": false
                 },
                 {
                     "URL": "/TransferIns/TransferInList",
-                    "Name": "Transfer In",
+                    "Name": "استلام مخزني",
                     "IsModule": false
                 },
                 {
                     "URL": "/PositiveAdjustments/PositiveAdjustmentList",
-                    "Name": "Positive Adjustment",
+                    "Name": "تسوية بزيادة",
                     "IsModule": false
                 },
                 {
                     "URL": "/NegativeAdjustments/NegativeAdjustmentList",
-                    "Name": "Negative Adjustment",
+                    "Name": "تسوية بنقصان",
                     "IsModule": false
                 },
                 {
                     "URL": "/Scrappings/ScrappingList",
-                    "Name": "Scrapping",
+                    "Name": "إتلاف المخزون",
                     "IsModule": false
                 },
                 {
                     "URL": "/StockCounts/StockCountList",
-                    "Name": "Stock Count",
+                    "Name": "جرد المخزون",
                     "IsModule": false
                 },
                 {
                     "URL": "/TransactionReports/TransactionReportList",
-                    "Name": "Transaction Report",
+                    "Name": "تقارير الحركات",
                     "IsModule": false
                 },
                 {
                     "URL": "/StockReports/StockReportList",
-                    "Name": "Stock Report",
+                    "Name": "تقارير الأرصدة",
                     "IsModule": false
                 },
                 {
                     "URL": "/MovementReports/MovementReportList",
-                    "Name": "Movement Reports",
+                    "Name": "تقارير حركة الصنف",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Utilities",
+            "Name": "أدوات النظام",
             "IsModule": true,
             "Children": [   
                 {
                     "URL": "/Todos/TodoList",
-                    "Name": "Todo",
+                    "Name": "المهام",
                     "IsModule": false
                 },
                 {
                     "URL": "/TodoItems/TodoItemList",
-                    "Name": "Todo Item",
+                    "Name": "عناصر المهام",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Membership",
+            "Name": "إدارة المستخدمين",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/Users/UserList",
-                    "Name": "Users",
+                    "Name": "المستخدمين",
                     "IsModule": false
                 },
                 {
                     "URL": "/Roles/RoleList",
-                    "Name": "Roles",
+                    "Name": "الصلاحيات",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Profiles",
+            "Name": "الملفات الشخصية",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/Profiles/MyProfile",
-                    "Name": "My Profile",
+                    "Name": "ملفي الشخصي",
                     "IsModule": false
                 }
             ]
         },
         {
             "URL": "#",
-            "Name": "Settings",
+            "Name": "الإعدادات",
             "IsModule": true,
             "Children": [
                 {
                     "URL": "/Companies/MyCompany",
-                    "Name": "My Company",
+                    "Name": "شركتي",
                     "IsModule": false
                 },
                 {
                     "URL": "/Taxs/TaxList",
-                    "Name": "Tax",
+                    "Name": "الضرائب",
                     "IsModule": false
                 },
                 {
                     "URL": "/NumberSequences/NumberSequenceList",
-                    "Name": "Number Sequence",
+                    "Name": "التسلسل الرقمي",
                     "IsModule": false
                 }
             ]

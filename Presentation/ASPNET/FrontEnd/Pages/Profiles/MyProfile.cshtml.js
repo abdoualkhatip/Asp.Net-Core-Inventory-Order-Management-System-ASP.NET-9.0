@@ -122,7 +122,7 @@
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
                         { type: 'Separator' },
                         { text: 'Change Password', tooltipText: 'Change Password', id: 'ChangePasswordCustom' },
                         { text: 'Change Avatar', tooltipText: 'Change Avatar', id: 'ChangeAvatarCustom' },
@@ -226,8 +226,8 @@
                         mainGrid.refresh();
                         Swal.fire({
                             icon: 'success',
-                            title: 'Save Successful',
-                            text: 'Form will be closed...',
+                            title: 'تم الحفظ بنجاح',
+                            text: 'سيتم إغلاق النموذج...',
                             timer: 2000,
                             showConfirmButton: false
                         });
@@ -299,8 +299,8 @@
                     if (response.data.code === 200) {
                         Swal.fire({
                             icon: 'success',
-                            title: 'Save Successful',
-                            text: 'Form will be closed...',
+                            title: 'تم الحفظ بنجاح',
+                            text: 'سيتم إغلاق النموذج...',
                             timer: 2000,
                             showConfirmButton: false
                         });

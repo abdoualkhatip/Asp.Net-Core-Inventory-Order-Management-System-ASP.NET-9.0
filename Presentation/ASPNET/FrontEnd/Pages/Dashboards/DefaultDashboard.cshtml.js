@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             cardsData: {},
@@ -123,10 +123,10 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'salesOrder.orderDate', headerText: 'Order Date', width: 70, type: 'dateTime', format: 'yyyy-MM-dd', textAlign: 'Left' },
-                        { field: 'salesOrder.number', headerText: '#Number', width: 90 },
-                        { field: 'product.name', headerText: 'Product', width: 150 },
-                        { field: 'total', headerText: 'Total', width: 70, type: 'number', format: 'N2', textAlign: 'Right' },
+                        { field: 'salesOrder.orderDate', headerText: 'تاريخ الأمر', width: 70, type: 'dateTime', format: 'yyyy-MM-dd', textAlign: 'Left' },
+                        { field: 'salesOrder.number', headerText: '#الرقم', width: 90 },
+                        { field: 'product.name', headerText: 'المنتج', width: 150 },
+                        { field: 'total', headerText: 'الإجمالي', width: 70, type: 'number', format: 'N2', textAlign: 'Right' },
                     ],
                 }, salesOrderGridRef.value);
             },
@@ -151,16 +151,16 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'movementDate', headerText: 'Date', width: 150, format: 'yyyy-MM-dd', textAlign: 'Left', type: 'dateTime' },
-                        { field: 'warehouse.name', headerText: 'Warehouse', width: 150 },
-                        { field: 'product.name', headerText: 'Product', width: 150 },
-                        { field: 'number', headerText: 'Number', width: 150 },
-                        { field: 'stock', headerText: 'Movement', width: 100, type: 'number', format: '+0.00;-0.00;0.00', textAlign: 'Right' },
-                        { field: 'moduleName', headerText: 'Module Name', width: 150 },
-                        { field: 'moduleCode', headerText: 'Module Code', width: 150 },
-                        { field: 'moduleNumber', headerText: 'Module Number', width: 150 },
-                        { field: 'warehouseFrom.name', headerText: 'Warehouse From', width: 150 },
-                        { field: 'warehouseTo.name', headerText: 'Warehouse To', width: 150 },
+                        { field: 'movementDate', headerText: 'التاريخ', width: 150, format: 'yyyy-MM-dd', textAlign: 'Left', type: 'dateTime' },
+                        { field: 'warehouse.name', headerText: 'المستودع', width: 150 },
+                        { field: 'product.name', headerText: 'المنتج', width: 150 },
+                        { field: 'number', headerText: 'الرقم', width: 150 },
+                        { field: 'stock', headerText: 'الحركة', width: 100, type: 'number', format: '+0.00;-0.00;0.00', textAlign: 'Right' },
+                        { field: 'moduleName', headerText: 'اسم الوحدة', width: 150 },
+                        { field: 'moduleCode', headerText: 'رمز الوحدة', width: 150 },
+                        { field: 'moduleNumber', headerText: 'رقم الوحدة', width: 150 },
+                        { field: 'warehouseFrom.name', headerText: 'من مستودع', width: 150 },
+                        { field: 'warehouseTo.name', headerText: 'إلى مستودع', width: 150 },
                     ],
                 }, inventoryTransactionGridRef.value);
             },
@@ -185,10 +185,10 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'purchaseOrder.orderDate', headerText: 'Order Date', width: 70, type: 'dateTime', format: 'yyyy-MM-dd', textAlign: 'Left' },
-                        { field: 'purchaseOrder.number', headerText: '#Number', width: 90 },
-                        { field: 'product.name', headerText: 'Product', width: 150 },
-                        { field: 'total', headerText: 'Total', width: 70, type: 'number', format: 'N2', textAlign: 'Right' },
+                        { field: 'purchaseOrder.orderDate', headerText: 'تاريخ الأمر', width: 70, type: 'dateTime', format: 'yyyy-MM-dd', textAlign: 'Left' },
+                        { field: 'purchaseOrder.number', headerText: '#الرقم', width: 90 },
+                        { field: 'product.name', headerText: 'المنتج', width: 150 },
+                        { field: 'total', headerText: 'الإجمالي', width: 70, type: 'number', format: 'N2', textAlign: 'Right' },
                     ],
                 }, purchaseOrderGridRef.value);
             },
@@ -201,11 +201,11 @@
                         },
                         chartArea: { border: { width: 0 } },
                         primaryYAxis: {
-                            title: 'Quantity',
+                            title: 'الكمية',
                             majorTickLines: { width: 0 }, lineStyle: { width: 0 },
                         },
                         series: salesByCustomerGroupDashboard,
-                        title: 'Sales by Customer Group',
+                        title: 'المبيعات حسب مجموعة العملاء',
                         tooltip: { enable: true, header: "<b>${point.tooltip}</b>", shared: true },
                         legendSettings: { enableHighlight: true },
                         palettes: ["#E94649", "#F6B53F", "#009CFF", "#C4C24A"],
@@ -221,11 +221,11 @@
                         },
                         chartArea: { border: { width: 0 } },
                         primaryYAxis: {
-                            title: 'Quantity',
+                            title: 'الكمية',
                             majorTickLines: { width: 0 }, lineStyle: { width: 0 },
                         },
                         series: purchaseByVendorGroupDashboard,
-                        title: 'Purchase by Vendor Group',
+                        title: 'المشتريات حسب مجموعة الموردين',
                         tooltip: { enable: true, header: "<b>${point.tooltip}</b>", shared: true },
                         legendSettings: { enableHighlight: true },
                         palettes: ["#E94649", "#F6B53F", "#009CFF", "#C4C24A"],
@@ -241,11 +241,11 @@
                         },
                         chartArea: { border: { width: 0 } },
                         primaryYAxis: {
-                            title: 'Quantity',
+                            title: 'الكمية',
                             majorTickLines: { width: 0 }, lineStyle: { width: 0 },
                         },
                         series: salesByCustomerCategoryDashboard,
-                        title: 'Sales by Customer Category',
+                        title: 'المبيعات حسب تصنيف العملاء',
                         tooltip: { enable: true, header: "<b>${point.tooltip}</b>", shared: true },
                         legendSettings: { enableHighlight: true },
                         palettes: ["#E94649", "#F6B53F", "#009CFF", "#C4C24A"],
@@ -261,11 +261,11 @@
                         },
                         chartArea: { border: { width: 0 } },
                         primaryYAxis: {
-                            title: 'Quantity',
+                            title: 'الكمية',
                             majorTickLines: { width: 0 }, lineStyle: { width: 0 },
                         },
                         series: purchaseByVendorCategoryDashboard,
-                        title: 'Purchase by Vendor Category',
+                        title: 'المشتريات حسب تصنيف الموردين',
                         tooltip: { enable: true, header: "<b>${point.tooltip}</b>", shared: true },
                         legendSettings: { enableHighlight: true },
                         palettes: ["#E94649", "#F6B53F", "#009CFF", "#C4C24A"],
@@ -281,11 +281,11 @@
                         },
                         chartArea: { border: { width: 0 } },
                         primaryYAxis: {
-                            title: 'Quantity',
+                            title: 'الكمية',
                             majorTickLines: { width: 0 }, lineStyle: { width: 0 },
                         },
                         series: inventoryStockDashboard,
-                        title: 'Stock by Warehouse',
+                        title: 'الرصيد حسب المستودع',
                         tooltip: { enable: true, header: "<b>${point.tooltip}</b>", shared: true },
                         legendSettings: { visible: true },
                         palettes: ["#E94649", "#F6B53F", "#009CFF", "#C4C24A"],

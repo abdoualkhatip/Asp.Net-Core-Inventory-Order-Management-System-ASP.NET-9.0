@@ -337,7 +337,7 @@
                             Swal.fire({
                                 icon: 'success',
                                 title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
-                                text: 'Form will be closed...',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -348,8 +348,8 @@
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -393,7 +393,7 @@
                     if (response.data.code === 200) {
                         Swal.fire({
                             icon: 'success',
-                            title: 'Save Successful',
+                            title: 'تم الحفظ بنجاح',
                             text: 'Password has been updated.',
                             timer: 2000,
                             showConfirmButton: false
@@ -497,9 +497,9 @@
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
                         { text: 'Change Password', tooltipText: 'Change Password', id: 'ChangePasswordCustom' },
                         { text: 'Change Role', tooltipText: 'Change Role', id: 'ChangeRoleCustom' },
@@ -635,7 +635,7 @@
                     toolbar: [
                         'ExcelExport',
                         { type: 'Separator' },
-                        'Edit', 'Update', 'Cancel',
+                        'تعديل', 'Update', 'Cancel',
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
@@ -644,16 +644,16 @@
                     excelExportComplete: () => { },
                     rowSelected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowDeselected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل'], false);
                         }
                     },
                     rowSelecting: () => {
@@ -679,7 +679,7 @@
                                     secondaryGrid.obj.clearSelection();
                                     Swal.fire({
                                         icon: 'success',
-                                        title: 'Save Successful',
+                                        title: 'تم الحفظ بنجاح',
                                         timer: 1000,
                                         showConfirmButton: false
                                     });

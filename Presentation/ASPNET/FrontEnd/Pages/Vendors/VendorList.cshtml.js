@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -7,7 +7,7 @@
             vendorCategoryListLookupData: [],
             secondaryData: [],
             mainTitle: null,
-            manageContactTitle: 'Manage Contact',
+            manageContactTitle: 'إدارة جهات الاتصال',
             id: '',
             name: '',
             number: '',
@@ -195,7 +195,7 @@
                     vendorGroupListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.vendorGroupListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select a Vendor Group',
+                        placeholder: 'اختر مجموعة الموردين',
                         change: (e) => {
                             state.vendorGroupId = e.value;
                         }
@@ -219,7 +219,7 @@
                     vendorCategoryListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.vendorCategoryListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select a Vendor Category',
+                        placeholder: 'اختر تصنيف الموردين',
                         change: (e) => {
                             state.vendorCategoryId = e.value;
                         }
@@ -240,7 +240,7 @@
             obj: null,
             create: () => {
                 nameText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Name',
+                    placeholder: 'أدخل الاسم',
                 });
                 nameText.obj.appendTo(nameRef.value);
             },
@@ -271,7 +271,7 @@
             obj: null,
             create: () => {
                 streetText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Street',
+                    placeholder: 'أدخل الشارع',
                 });
                 streetText.obj.appendTo(streetRef.value);
             },
@@ -286,7 +286,7 @@
             obj: null,
             create: () => {
                 cityText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter City',
+                    placeholder: 'أدخل المدينة',
                 });
                 cityText.obj.appendTo(cityRef.value);
             },
@@ -301,7 +301,7 @@
             obj: null,
             create: () => {
                 stateText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter State',
+                    placeholder: 'أدخل الولاية/المقاطعة',
                 });
                 stateText.obj.appendTo(stateRef.value);
             },
@@ -316,7 +316,7 @@
             obj: null,
             create: () => {
                 zipCodeText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Zip Code',
+                    placeholder: 'أدخل الرمز البريدي',
                 });
                 zipCodeText.obj.appendTo(zipCodeRef.value);
             },
@@ -331,7 +331,7 @@
             obj: null,
             create: () => {
                 countryText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Country',
+                    placeholder: 'أدخل البلد',
                 });
                 countryText.obj.appendTo(countryRef.value);
             },
@@ -346,7 +346,7 @@
             obj: null,
             create: () => {
                 phoneNumberText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Phone Number',
+                    placeholder: 'أدخل رقم الهاتف',
                 });
                 phoneNumberText.obj.appendTo(phoneNumberRef.value);
             },
@@ -361,7 +361,7 @@
             obj: null,
             create: () => {
                 faxNumberText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Fax Number',
+                    placeholder: 'أدخل الفاكس',
                 });
                 faxNumberText.obj.appendTo(faxNumberRef.value);
             },
@@ -376,7 +376,7 @@
             obj: null,
             create: () => {
                 emailAddressText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Email Address',
+                    placeholder: 'أدخل البريد الإلكتروني',
                 });
                 emailAddressText.obj.appendTo(emailAddressRef.value);
             },
@@ -391,7 +391,7 @@
             obj: null,
             create: () => {
                 websiteText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Website',
+                    placeholder: 'أدخل الموقع الإلكتروني',
                 });
                 websiteText.obj.appendTo(websiteRef.value);
             },
@@ -406,7 +406,7 @@
             obj: null,
             create: () => {
                 whatsAppText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter WhatsApp',
+                    placeholder: 'أدخل WhatsApp',
                 });
                 whatsAppText.obj.appendTo(whatsAppRef.value);
             },
@@ -421,7 +421,7 @@
             obj: null,
             create: () => {
                 linkedInText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter LinkedIn',
+                    placeholder: 'أدخل LinkedIn',
                 });
                 linkedInText.obj.appendTo(linkedInRef.value);
             },
@@ -436,7 +436,7 @@
             obj: null,
             create: () => {
                 facebookText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Facebook',
+                    placeholder: 'أدخل Facebook',
                 });
                 facebookText.obj.appendTo(facebookRef.value);
             },
@@ -451,7 +451,7 @@
             obj: null,
             create: () => {
                 instagramText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Instagram',
+                    placeholder: 'أدخل Instagram',
                 });
                 instagramText.obj.appendTo(instagramRef.value);
             },
@@ -466,7 +466,7 @@
             obj: null,
             create: () => {
                 twitterXText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Twitter/X',
+                    placeholder: 'أدخل Twitter/X',
                 });
                 twitterXText.obj.appendTo(twitterXRef.value);
             },
@@ -481,7 +481,7 @@
             obj: null,
             create: () => {
                 tikTokText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter TikTok',
+                    placeholder: 'أدخل TikTok',
                 });
                 tikTokText.obj.appendTo(tikTokRef.value);
             },
@@ -588,43 +588,43 @@
                     let isValid = true;
 
                     if (!state.name) {
-                        state.errors.name = 'Name is required.';
+                        state.errors.name = 'الاسم مطلوب.';
                         isValid = false;
                     }
                     if (!state.vendorGroupId) {
-                        state.errors.vendorGroupId = 'Vendor Group is required.';
+                        state.errors.vendorGroupId = 'مجموعة الموردين مطلوبة.';
                         isValid = false;
                     }
                     if (!state.vendorCategoryId) {
-                        state.errors.vendorCategoryId = 'Vendor Category is required.';
+                        state.errors.vendorCategoryId = 'تصنيف الموردين مطلوب.';
                         isValid = false;
                     }
                     if (!state.street) {
-                        state.errors.street = 'Street is required.';
+                        state.errors.street = 'الشارع مطلوب.';
                         isValid = false;
                     }
                     if (!state.city) {
-                        state.errors.city = 'City is required.';
+                        state.errors.city = 'المدينة مطلوبة.';
                         isValid = false;
                     }
                     if (!state.state) {
-                        state.errors.state = 'State is required.';
+                        state.errors.state = 'الولاية/المقاطعة مطلوبة.';
                         isValid = false;
                     }
                     if (!state.zipCode) {
-                        state.errors.zipCode = 'Zip Code is required.';
+                        state.errors.zipCode = 'الرمز البريدي مطلوب.';
                         isValid = false;
                     }
                     if (!state.country) {
-                        state.errors.country = 'Country is required.';
+                        state.errors.country = 'البلد مطلوب.';
                         isValid = false;
                     }
                     if (!state.phoneNumber) {
-                        state.errors.phoneNumber = 'Phone Number is required.';
+                        state.errors.phoneNumber = 'رقم الهاتف مطلوب.';
                         isValid = false;
                     }
                     if (!state.emailAddress) {
-                        state.errors.emailAddress = 'Email Address is required.';
+                        state.errors.emailAddress = 'البريد الإلكتروني مطلوب.';
                         isValid = false;
                     }
 
@@ -641,7 +641,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Vendor';
+                            state.mainTitle = 'تعديل المورد';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.number = response?.data?.content?.data.number ?? '';
                             state.name = response?.data?.content?.data.name ?? '';
@@ -666,8 +666,8 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
-                                text: 'Form will be closed...',
+                                title: state.deleteMode ? 'تم الحذف بنجاح' : 'تم الحفظ بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -678,8 +678,8 @@
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -692,18 +692,18 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
 
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -774,23 +774,23 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'number', headerText: 'Number', width: 150, minWidth: 150 },
-                        { field: 'name', headerText: 'Name', width: 200, minWidth: 200 },
-                        { field: 'vendorGroupName', headerText: 'Group', width: 200, minWidth: 200 },
-                        { field: 'vendorCategoryName', headerText: 'Category', width: 200, minWidth: 200 },
-                        { field: 'street', headerText: 'Street', width: 200, minWidth: 200 },
-                        { field: 'phoneNumber', headerText: 'Phone', width: 200, minWidth: 200 },
-                        { field: 'emailAddress', headerText: 'Email', width: 200, minWidth: 200 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
+                        { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
+                        { field: 'vendorGroupName', headerText: 'المجموعة', width: 200, minWidth: 200 },
+                        { field: 'vendorCategoryName', headerText: 'التصنيف', width: 200, minWidth: 200 },
+                        { field: 'street', headerText: 'الشارع', width: 200, minWidth: 200 },
+                        { field: 'phoneNumber', headerText: 'الهاتف', width: 200, minWidth: 200 },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 200, minWidth: 200 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
-                        { text: 'Manage Contact', tooltipText: 'Manage Contact', id: 'ManageContactCustom' },
+                        { text: 'إدارة جهات الاتصال', tooltipText: 'Manage Contact', id: 'ManageContactCustom' },
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
@@ -824,7 +824,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Vendor';
+                            state.mainTitle = 'إضافة مورد';
                             resetFormState();
                             mainModal.obj.show();
                         }
@@ -833,7 +833,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Vendor';
+                                state.mainTitle = 'تعديل المورد';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';
@@ -863,7 +863,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Vendor?';
+                                state.mainTitle = 'حذف المورد؟';
                                 state.id = selectedRecord.id ?? '';
                                 mainModal.obj.show();
                             }
@@ -873,7 +873,7 @@
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
                                 state.id = selectedRecord.id ?? '';
-                                state.manageContactTitle = 'Manage Contact';
+                                state.manageContactTitle = 'إدارة جهات الاتصال';
                                 await methods.populateSecondaryData(state.id);
                                 secondaryGrid.refresh();
                                 manageContactModal.obj.show();
@@ -935,34 +935,34 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'name', headerText: 'Name', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'jobTitle', headerText: 'Job Title', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'phoneNumber', headerText: 'Phone', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'emailAddress', headerText: 'Email', width: 200, minWidth: 200, validationRules: { required: true } },
-                        { field: 'description', headerText: 'Description', width: 400, minWidth: 400 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'jobTitle', headerText: 'المسمى الوظيفي', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'phoneNumber', headerText: 'الهاتف', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 200, minWidth: 200, validationRules: { required: true } },
+                        { field: 'description', headerText: 'الوصف', width: 400, minWidth: 400 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
-                        'ExcelExport', 'Add', 'Edit', 'Delete', 'Update', 'Cancel', 'Search'
+                        'ExcelExport', 'إضافة', 'تعديل', 'حذف', 'Update', 'Cancel', 'Search'
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
-                        secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                        secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         secondaryGrid.obj.autoFitColumns(['name', 'jobTitle', 'phoneNumber', 'emailAddress', 'description', 'createdAtUtc']);
                     },
                     excelExportComplete: () => { },
                     rowSelected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         }
                     },
                     rowDeselected: () => {
                         if (secondaryGrid.obj.getSelectedRecords().length == 1) {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], true);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], true);
                         } else {
-                            secondaryGrid.obj.toolbarModule.enableItems(['Edit', 'Delete'], false);
+                            secondaryGrid.obj.toolbarModule.enableItems(['تعديل', 'حذف'], false);
                         }
                     },
                     rowSelecting: () => {
@@ -979,7 +979,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Save Successful',
+                                title: 'تم الحفظ بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -992,7 +992,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Update Successful',
+                                title: 'تم التعديل بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -1005,7 +1005,7 @@
                             secondaryGrid.refresh();
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
+                                title: 'تم الحذف بنجاح',
                                 timer: 2000,
                                 showConfirmButton: false
                             });

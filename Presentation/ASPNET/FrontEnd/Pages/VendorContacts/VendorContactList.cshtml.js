@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -41,23 +41,23 @@
             let isValid = true;
 
             if (!state.name) {
-                state.errors.name = 'Name is required.';
+                state.errors.name = 'الاسم مطلوب.';
                 isValid = false;
             }
             if (!state.jobTitle) {
-                state.errors.jobTitle = 'Job Title is required.';
+                state.errors.jobTitle = 'المسمى الوظيفي مطلوب.';
                 isValid = false;
             }
             if (!state.phoneNumber) {
-                state.errors.phoneNumber = 'Phone number is required.';
+                state.errors.phoneNumber = 'رقم الهاتف مطلوب.';
                 isValid = false;
             }
             if (!state.emailAddress) {
-                state.errors.emailAddress = 'Email address is required.';
+                state.errors.emailAddress = 'البريد الإلكتروني مطلوب.';
                 isValid = false;
             }
             if (!state.vendorId) {
-                state.errors.vendorId = 'Vendor is required.';
+                state.errors.vendorId = 'المورد مطلوب.';
                 isValid = false;
             }
 
@@ -149,7 +149,7 @@
             obj: null,
             create: () => {
                 nameText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Name'
+                    placeholder: 'أدخل الاسم'
                 });
                 nameText.obj.appendTo(nameRef.value);
             },
@@ -181,7 +181,7 @@
             obj: null,
             create: () => {
                 jobTitleText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Job Title'
+                    placeholder: 'أدخل المسمى الوظيفي'
                 });
                 jobTitleText.obj.appendTo(jobTitleRef.value);
             },
@@ -196,7 +196,7 @@
             obj: null,
             create: () => {
                 phoneNumberText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Phone Number'
+                    placeholder: 'أدخل رقم الهاتف'
                 });
                 phoneNumberText.obj.appendTo(phoneNumberRef.value);
             },
@@ -211,7 +211,7 @@
             obj: null,
             create: () => {
                 emailAddressText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Email Address'
+                    placeholder: 'أدخل البريد الإلكتروني'
                 });
                 emailAddressText.obj.appendTo(emailAddressRef.value);
             },
@@ -229,7 +229,7 @@
                     vendorListLookup.obj = new ej.dropdowns.DropDownList({
                         dataSource: state.vendorListLookupData,
                         fields: { value: 'id', text: 'name' },
-                        placeholder: 'Select a Vendor',
+                        placeholder: 'اختر المورد',
                         change: (e) => {
                             state.vendorId = e.value;
                         }
@@ -307,7 +307,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Vendor Contact';
+                            state.mainTitle = 'تعديل جهة اتصال المورد';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.number = response?.data?.content?.data.number ?? '';
                             state.name = response?.data?.content?.data.name ?? '';
@@ -319,8 +319,8 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
-                                text: 'Form will be closed...',
+                                title: state.deleteMode ? 'تم الحذف بنجاح' : 'تم الحفظ بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -331,8 +331,8 @@
                         } else {
                             Swal.fire({
                                 icon: 'success',
-                                title: 'Delete Successful',
-                                text: 'Form will be closed...',
+                                title: 'تم الحذف بنجاح',
+                                text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
                             });
@@ -345,18 +345,18 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
 
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -424,20 +424,20 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'number', headerText: 'Number', width: 150, minWidth: 150 },
-                        { field: 'name', headerText: 'Name', width: 200, minWidth: 200 },
-                        { field: 'vendorName', headerText: 'Vendor', width: 150, minWidth: 150 },
-                        { field: 'jobTitle', headerText: 'Job Title', width: 150, minWidth: 150 },
-                        { field: 'phoneNumber', headerText: 'Phone', width: 150, minWidth: 150 },
-                        { field: 'emailAddress', headerText: 'Email', width: 150, minWidth: 150 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
+                        { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
+                        { field: 'vendorName', headerText: 'المورد', width: 150, minWidth: 150 },
+                        { field: 'jobTitle', headerText: 'المسمى الوظيفي', width: 150, minWidth: 150 },
+                        { field: 'phoneNumber', headerText: 'الهاتف', width: 150, minWidth: 150 },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 150, minWidth: 150 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
-                        { text: 'Add', tooltipText: 'Add', prefixIcon: 'e-add', id: 'AddCustom' },
-                        { text: 'Edit', tooltipText: 'Edit', prefixIcon: 'e-edit', id: 'EditCustom' },
-                        { text: 'Delete', tooltipText: 'Delete', prefixIcon: 'e-delete', id: 'DeleteCustom' },
+                        { text: 'إضافة', tooltipText: 'إضافة', prefixIcon: 'e-add', id: 'AddCustom' },
+                        { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
+                        { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
                     ],
                     beforeDataBound: () => { },
@@ -472,7 +472,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Vendor Contact';
+                            state.mainTitle = 'إضافة جهة اتصال مورد';
                             resetFormState();
                             mainModal.obj.show();
                         }
@@ -481,7 +481,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Vendor Contact';
+                                state.mainTitle = 'تعديل جهة اتصال المورد';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';
@@ -498,7 +498,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Vendor Contact?';
+                                state.mainTitle = 'حذف جهة اتصال المورد؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';

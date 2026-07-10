@@ -78,8 +78,8 @@
                         { field: 'productName', headerText: 'Product Name', width: 200 },
                         { field: 'productNumber', headerText: 'Product Number', width: 200 },
                         { field: 'stock', headerText: 'Stock', width: 150, type: 'number', format: '+0.00;-0.00;0.00', textAlign: 'Right' },
-                        { field: 'statusName', headerText: 'Status', width: 100 },
-                        { field: 'createdAtUtc', headerText: 'Created At UTC', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'statusName', headerText: 'الحالة', width: 100 },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     aggregates: [
                         {
