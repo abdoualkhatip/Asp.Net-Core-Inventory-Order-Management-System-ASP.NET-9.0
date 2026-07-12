@@ -1,4 +1,4 @@
-﻿@page
+@page
 @attribute [Authorize(Roles = "Companies")]
 @{
     ViewData["Title"] = "My Company";
@@ -38,7 +38,7 @@
                                                 <label class="text-danger">{{ state.errors.name }}</label>
                                             </div>
                                             <div class="col-md-6">
-                                                <label for="Currency">Currency</label>
+                                                <label for="Currency">العملة</label>
                                                 <input ref="currencyRef" v-model="state.currency" type="text" class="form-control" placeholder="">
                                                 <label class="text-danger">{{ state.errors.currency }}</label>
                                             </div>
@@ -114,7 +114,7 @@
                                                 <label class="text-danger">{{ state.errors.phoneNumber }}</label>
                                             </div>
                                             <div class="col-md-6">
-                                                <label for="FaxNumber">Fax Number</label>
+                                                <label for="FaxNumber">رقم الفاكس</label>
                                                 <input ref="faxNumberRef" v-model="state.faxNumber" type="text" class="form-control" placeholder="">
                                                 <label class="text-danger">{{ state.errors.faxNumber }}</label>
                                             </div>
@@ -147,7 +147,7 @@
                             v-bind:disabled="state.isSubmitting">
                         <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
                         <span v-if="!state.isSubmitting">{{ state.deleteMode ? 'حذف' : 'حفظ' }}</span>
-                        <span v-else>{{ state.deleteMode ? 'Deleting...' : 'Saving...' }}</span>
+                        <span v-else>{{ state.deleteMode ? 'جار الحذف...' : 'جار الحفظ...' }}</span>
                     </button>
                 </div>
             </div>

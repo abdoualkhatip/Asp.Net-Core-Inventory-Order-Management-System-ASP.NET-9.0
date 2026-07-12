@@ -60,7 +60,7 @@
                             v-bind:disabled="state.isSubmitting">
                         <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
                         <span v-if="!state.isSubmitting">{{ state.deleteMode ? 'حذف' : 'حفظ' }}</span>
-                        <span v-else>{{ state.deleteMode ? 'Deleting...' : 'Saving...' }}</span>
+                        <span v-else>{{ state.deleteMode ? 'جار الحذف...' : 'جار الحفظ...' }}</span>
                     </button>
                 </div>
             </div>

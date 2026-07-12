@@ -84,11 +84,11 @@
             let isValid = true;
 
             if (!state.name) {
-                state.errors.name = 'Name is required.';
+                state.errors.name = 'الاسم مطلوب.';
                 isValid = false;
             }
             if (!state.todoId) {
-                state.errors.todoId = 'Todo is required.';
+                state.errors.todoId = 'قائمة المهام مطلوبة.';
                 isValid = false;
             }
 
@@ -190,7 +190,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Todo Item';
+                            state.mainTitle = 'تعديل المهمة';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.name = response?.data?.content?.data.name ?? '';
                             state.todoId = response?.data?.content?.data.todoId ?? '';
@@ -297,7 +297,7 @@
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
                         { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
-                        { field: 'todoName', headerText: 'Todo', width: 200, minWidth: 200 },
+                        { field: 'todoName', headerText: 'قائمة المهام', width: 200, minWidth: 200 },
                         { field: 'description', headerText: 'الوصف', width: 400, minWidth: 400 },
                         { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
@@ -341,7 +341,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Todo Item';
+                            state.mainTitle = 'إضافة مهمة';
                             resetFormState();
                             mainModal.obj.show();
                         }
@@ -350,7 +350,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Todo Item';
+                                state.mainTitle = 'تعديل المهمة';
                                 state.id = selectedRecord.id ?? '';
                                 state.name = selectedRecord.name ?? '';
                                 state.todoId = selectedRecord.todoId ?? '';
@@ -363,7 +363,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Todo Item?';
+                                state.mainTitle = 'حذف المهمة؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.name = selectedRecord.name ?? '';
                                 state.todoId = selectedRecord.todoId ?? '';

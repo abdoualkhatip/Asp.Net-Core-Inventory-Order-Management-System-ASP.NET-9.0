@@ -9,9 +9,9 @@
             oldPassword: '',
             newPassword: '',
             confirmNewPassword: '',
-            mainTitle: 'Edit MyProfile',
-            changePasswordTitle: 'Change Password',
-            changeAvatarTitle: 'Change Avatar',
+            mainTitle: 'تعديل ملفي الشخصي',
+            changePasswordTitle: 'تغيير كلمة المرور',
+            changeAvatarTitle: 'تغيير الصورة الرمزية',
             errors: {
                 firstName: '',
                 lastName: '',
@@ -115,17 +115,17 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'firstName', headerText: 'First Name', width: 200, minWidth: 200 },
-                        { field: 'lastName', headerText: 'Last Name', width: 200, minWidth: 200 },
-                        { field: 'companyName', headerText: 'Company Name', width: 400, minWidth: 400 },
+                        { field: 'firstName', headerText: 'الاسم الأول', width: 200, minWidth: 200 },
+                        { field: 'lastName', headerText: 'اسم العائلة', width: 200, minWidth: 200 },
+                        { field: 'companyName', headerText: 'اسم الشركة', width: 400, minWidth: 400 },
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
                         { type: 'Separator' },
                         { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
                         { type: 'Separator' },
-                        { text: 'Change Password', tooltipText: 'Change Password', id: 'ChangePasswordCustom' },
-                        { text: 'Change Avatar', tooltipText: 'Change Avatar', id: 'ChangeAvatarCustom' },
+                        { text: 'تغيير كلمة المرور', tooltipText: 'تغيير كلمة المرور', id: 'ChangePasswordCustom' },
+                        { text: 'تغيير الصورة الرمزية', tooltipText: 'تغيير الصورة الرمزية', id: 'ChangeAvatarCustom' },
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
@@ -204,13 +204,13 @@
 
                 // Validasi firstName
                 if (!state.firstName) {
-                    state.errors.firstName = 'First Name is required.';
+                    state.errors.firstName = 'الاسم الأول مطلوب.';
                     isValid = false;
                 }
 
                 // Validasi lastName
                 if (!state.lastName) {
-                    state.errors.lastName = 'Last Name is required.';
+                    state.errors.lastName = 'اسم العائلة مطلوب.';
                     isValid = false;
                 }
 
@@ -264,28 +264,28 @@
 
                 // old password validation
                 if (!state.oldPassword) {
-                    state.errors.oldPassword = 'Old Password is required.';
+                    state.errors.oldPassword = 'كلمة المرور القديمة مطلوبة.';
                     isValid = false;
                 } else if (state.oldPassword.length < 6) {
-                    state.errors.oldPassword = 'Old Password must be at least 6 characters.';
+                    state.errors.oldPassword = 'كلمة المرور القديمة يجب أن تتكون من 6 أحرف على الأقل.';
                     isValid = false;
                 }
 
                 // new password validation
                 if (!state.newPassword) {
-                    state.errors.newPassword = 'New Password is required.';
+                    state.errors.newPassword = 'كلمة المرور الجديدة مطلوبة.';
                     isValid = false;
                 } else if (state.newPassword.length < 6) {
-                    state.errors.newPassword = 'New Password must be at least 6 characters.';
+                    state.errors.newPassword = 'كلمة المرور الجديدة يجب أن تتكون من 6 أحرف على الأقل.';
                     isValid = false;
                 }
 
                 // confirm new password validation
                 if (!state.confirmNewPassword) {
-                    state.errors.confirmNewPassword = 'Confirm New Password is required.';
+                    state.errors.confirmNewPassword = 'تأكيد كلمة المرور الجديدة مطلوب.';
                     isValid = false;
                 } else if (state.confirmNewPassword.length < 6) {
-                    state.errors.confirmNewPassword = 'Confirm New Password must be at least 6 characters.';
+                    state.errors.confirmNewPassword = 'تأكيد كلمة المرور يجب أن يتكون من 6 أحرف على الأقل.';
                     isValid = false;
                 }
 
@@ -338,7 +338,7 @@
                             icon: "success",
                             title: "Upload Successful",
                             text: "Your image has been uploaded successfully!",
-                            text: 'Page will be refreshed...',
+                            text: 'سيتم تحديث الصفحة...',
                             timer: 1000,
                             showConfirmButton: false
                         });

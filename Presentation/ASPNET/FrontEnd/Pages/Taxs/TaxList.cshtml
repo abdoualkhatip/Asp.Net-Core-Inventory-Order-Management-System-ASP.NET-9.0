@@ -26,7 +26,7 @@
                             <div class="col-md-12">
                                 <div class="card">
                                     <div class="card-header">
-                                        <h5>Tax Info</h5>
+                                        <h5>معلومات الضريبة</h5>
                                     </div>
                                     <div class="card-body">
                                         <div class="row mb-3">
@@ -36,7 +36,7 @@
                                                 <label class="text-danger">{{ state.errors.name }}</label>
                                             </div>
                                             <div class="col-md-6">
-                                                <label for="Percentage">Percentage</label>
+                                                <label for="Percentage">النسبة المئوية</label>
                                                 <input ref="percentageRef" type="number" step="0.01" v-model="state.percentage">
                                                 <label class="text-danger">{{ state.errors.percentage }}</label>
                                             </div>
@@ -64,7 +64,7 @@
                             v-bind:disabled="state.isSubmitting">
                         <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
                         <span v-if="!state.isSubmitting">{{ state.deleteMode ? 'حذف' : 'حفظ' }}</span>
-                        <span v-else>{{ state.deleteMode ? 'Deleting...' : 'Saving...' }}</span>
+                        <span v-else>{{ state.deleteMode ? 'جار الحذف...' : 'جار الحفظ...' }}</span>
                     </button>
                 </div>
             </div>

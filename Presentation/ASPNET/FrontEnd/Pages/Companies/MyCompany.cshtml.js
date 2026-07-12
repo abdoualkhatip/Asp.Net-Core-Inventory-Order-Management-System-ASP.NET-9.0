@@ -1,9 +1,9 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
             deleteMode: false,
-            mainTitle: 'Edit Company',
+            mainTitle: 'تعديل الشركة',
             id: '',
             name: '',
             description: '',
@@ -108,10 +108,11 @@
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
                         { field: 'name', headerText: 'الاسم', width: 150, minWidth: 150 },
-                        { field: 'currency', headerText: 'Currency', width: 150, minWidth: 150 },
+                        { field: 'currency', headerText: 'العملة', width: 150, minWidth: 150 },
                         { field: 'street', headerText: 'الشارع', width: 150, minWidth: 150 },
-                        { field: 'phoneNumber', headerText: 'Phone#', width: 150, minWidth: 150 },
-                        { field: 'emailAddress', headerText: 'Email', width: 150, minWidth: 150 },
+                        { field: 'phoneNumber', headerText: 'رقم الهاتف', width: 150, minWidth: 150 },
+                        { field: 'faxNumber', headerText: 'رقم الفاكس', width: 150, minWidth: 150 },
+                        { field: 'emailAddress', headerText: 'البريد الإلكتروني', width: 150, minWidth: 150 },
                         { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
@@ -205,7 +206,7 @@
             obj: null,
             create: () => {
                 nameText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Name',
+                    placeholder: 'أدخل الاسم',
                 });
                 nameText.obj.appendTo(nameRef.value);
             },
@@ -220,7 +221,7 @@
             obj: null,
             create: () => {
                 currencyText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Currency',
+                    placeholder: 'أدخل العملة',
                 });
                 currencyText.obj.appendTo(currencyRef.value);
             },
@@ -235,7 +236,7 @@
             obj: null,
             create: () => {
                 streetText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Street',
+                    placeholder: 'أدخل الشارع',
                 });
                 streetText.obj.appendTo(streetRef.value);
             },
@@ -250,7 +251,7 @@
             obj: null,
             create: () => {
                 cityText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter City',
+                    placeholder: 'أدخل المدينة',
                 });
                 cityText.obj.appendTo(cityRef.value);
             },
@@ -265,7 +266,7 @@
             obj: null,
             create: () => {
                 stateText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter State',
+                    placeholder: 'أدخل الولاية',
                 });
                 stateText.obj.appendTo(stateRef.value);
             },
@@ -280,7 +281,7 @@
             obj: null,
             create: () => {
                 zipCodeText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Zip Code',
+                    placeholder: 'أدخل الرمز البريدي',
                 });
                 zipCodeText.obj.appendTo(zipCodeRef.value);
             },
@@ -295,7 +296,7 @@
             obj: null,
             create: () => {
                 countryText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Country',
+                    placeholder: 'أدخل البلد',
                 });
                 countryText.obj.appendTo(countryRef.value);
             },
@@ -310,7 +311,7 @@
             obj: null,
             create: () => {
                 phoneNumberText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Phone Number',
+                    placeholder: 'أدخل رقم الهاتف',
                 });
                 phoneNumberText.obj.appendTo(phoneNumberRef.value);
             },
@@ -325,7 +326,7 @@
             obj: null,
             create: () => {
                 faxNumberText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Fax Number',
+                    placeholder: 'أدخل رقم الفاكس',
                 });
                 faxNumberText.obj.appendTo(faxNumberRef.value);
             },
@@ -340,7 +341,7 @@
             obj: null,
             create: () => {
                 emailAddressText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Email Address',
+                    placeholder: 'أدخل البريد الإلكتروني',
                 });
                 emailAddressText.obj.appendTo(emailAddressRef.value);
             },
@@ -355,7 +356,7 @@
             obj: null,
             create: () => {
                 websiteText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Website',
+                    placeholder: 'أدخل الموقع الإلكتروني',
                 });
                 websiteText.obj.appendTo(websiteRef.value);
             },
@@ -462,7 +463,7 @@
                     Object.keys(state.errors).forEach(field => {
                         state.errors[field] = '';
                         if (!state[field] && ['name', 'currency', 'street', 'city', 'state', 'zipCode', 'phoneNumber', 'emailAddress'].includes(field)) {
-                            state.errors[field] = `${field.charAt(0).toUpperCase() + field.slice(1)} is required.`;
+                            state.errors[field] = `هذا الحقل مطلوب.`;
                             isValid = false;
                         }
                     });
@@ -491,8 +492,8 @@
                         mainGrid.refresh();
                         Swal.fire({
                             icon: 'success',
-                            title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
-                            text: 'Page will be refreshed...',
+                            title: state.deleteMode ? 'تم الحذف بنجاح' : 'تم الحفظ بنجاح',
+                            text: 'سيتم تحديث الصفحة...',
                             timer: 1000,
                             showConfirmButton: false
                         });
@@ -505,8 +506,8 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات الخاصة بك.',
                             confirmButtonText: 'Try Again'
                         });
                     }
@@ -514,8 +515,8 @@
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
                         confirmButtonText: 'OK'
                     });
                 } finally {

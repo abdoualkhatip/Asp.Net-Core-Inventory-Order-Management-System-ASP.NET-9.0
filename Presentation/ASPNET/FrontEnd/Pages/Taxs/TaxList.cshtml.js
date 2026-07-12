@@ -102,7 +102,7 @@
                         { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
                         {
                             field: 'percentage',
-                            headerText: 'Percentage',
+                            headerText: 'النسبة المئوية',
                             width: 100,
                             minWidth: 100,
                             format: 'N2'
@@ -150,7 +150,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Tax';
+                            state.mainTitle = 'إضافة ضريبة';
                             state.id = '';
                             state.name = '';
                             state.percentage = '';
@@ -162,7 +162,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Tax';
+                                state.mainTitle = 'تعديل الضريبة';
                                 state.id = selectedRecord.id ?? '';
                                 state.name = selectedRecord.name ?? '';
                                 state.percentage = selectedRecord.percentage ?? '';
@@ -175,7 +175,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Tax?';
+                                state.mainTitle = 'حذف الضريبة؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.name = selectedRecord.name ?? '';
                                 state.percentage = selectedRecord.percentage ?? '';
@@ -245,7 +245,7 @@
             let isValid = true;
 
             if (!state.name) {
-                state.errors.name = 'Name is required.';
+                state.errors.name = 'الاسم مطلوب.';
                 isValid = false;
             }
             if (!state.percentage || isNaN(parseFloat(state.percentage))) {

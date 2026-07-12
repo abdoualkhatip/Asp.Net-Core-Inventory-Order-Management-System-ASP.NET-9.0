@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -55,10 +55,10 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'entityName', headerText: 'Entity Name', width: 200, minWidth: 200 },
-                        { field: 'prefix', headerText: 'Prefix', width: 100, minWidth: 100 },
-                        { field: 'suffix', headerText: 'Suffix', width: 100, minWidth: 100 },
-                        { field: 'lastUsedCount', headerText: 'Last Used Count', width: 100, minWidth: 100 },
+                        { field: 'entityName', headerText: 'اسم الكيان', width: 200, minWidth: 200 },
+                        { field: 'prefix', headerText: 'البادئة', width: 100, minWidth: 100 },
+                        { field: 'suffix', headerText: 'اللاحقة', width: 100, minWidth: 100 },
+                        { field: 'lastUsedCount', headerText: 'آخر عدد مستخدم', width: 100, minWidth: 100 },
                         { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [

@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: [],
@@ -314,7 +314,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Product';
+                            state.mainTitle = 'تعديل المنتج';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.number = response?.data?.content?.data.number ?? '';
                             state.name = response?.data?.content?.data.name ?? '';
@@ -326,7 +326,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
+                                title: state.deleteMode ? 'تم الحذف بنجاح' : 'تم الحفظ بنجاح',
                                 text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
@@ -352,18 +352,18 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
 
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -434,11 +434,11 @@
                         },
                         { field: 'number', headerText: 'الرقم', width: 200, minWidth: 200 },
                         { field: 'name', headerText: 'الاسم', width: 200, minWidth: 200 },
-                        { field: 'productGroupName', headerText: 'Product Group', width: 150, minWidth: 150 },
-                        { field: 'unitPrice', headerText: 'Unit Price', width: 150, minWidth: 150, format: 'N2' },
-                        { field: 'unitMeasureName', headerText: 'Unit Measure', width: 150, minWidth: 150 },
-                        { field: 'physical', headerText: 'Physical Product', width: 200, minWidth: 200, textAlign: 'Center', type: 'boolean', displayAsCheckBox: true },
-                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'productGroupName', headerText: 'مجموعة المنتجات', width: 150, minWidth: 150 },
+                        { field: 'unitPrice', headerText: 'سعر الوحدة', width: 150, minWidth: 150, format: 'N2' },
+                        { field: 'unitMeasureName', headerText: 'وحدة القياس', width: 150, minWidth: 150 },
+                        { field: 'physical', headerText: 'منتج ملموس', width: 200, minWidth: 200, textAlign: 'Center', type: 'boolean', displayAsCheckBox: true },
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
@@ -480,7 +480,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Product';
+                            state.mainTitle = 'إضافة منتج';
                             resetFormState();
                             mainModal.obj.show();
                         }
@@ -489,7 +489,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Product';
+                                state.mainTitle = 'تعديل المنتج';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';
@@ -506,7 +506,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Product?';
+                                state.mainTitle = 'حذف المنتج؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.name = selectedRecord.name ?? '';

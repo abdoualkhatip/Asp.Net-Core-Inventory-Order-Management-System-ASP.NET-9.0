@@ -43,7 +43,7 @@
             obj: null,
             create: () => {
                 firstNameText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter First Name',
+                    placeholder: 'أدخل الاسم الأول',
                 });
                 firstNameText.obj.appendTo(firstNameRef.value);
             },
@@ -58,7 +58,7 @@
             obj: null,
             create: () => {
                 lastNameText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Last Name',
+                    placeholder: 'أدخل اسم العائلة',
                 });
                 lastNameText.obj.appendTo(lastNameRef.value);
             },
@@ -73,7 +73,7 @@
             obj: null,
             create: () => {
                 emailText.obj = new ej.inputs.TextBox({
-                    placeholder: 'Enter Email',
+                    placeholder: 'أدخل البريد الإلكتروني',
                 });
                 emailText.obj.appendTo(emailRef.value);
             },
@@ -118,31 +118,31 @@
             let isValid = true;
 
             if (!state.firstName) {
-                state.errors.firstName = 'First Name is required.';
+                state.errors.firstName = 'الاسم الأول مطلوب.';
                 isValid = false;
             }
             if (!state.lastName) {
-                state.errors.lastName = 'Last Name is required.';
+                state.errors.lastName = 'اسم العائلة مطلوب.';
                 isValid = false;
             }
             if (!state.email) {
-                state.errors.email = 'Email is required.';
+                state.errors.email = 'البريد الإلكتروني مطلوب.';
                 isValid = false;
             } else if (!/\S+@\S+\.\S+/.test(state.email)) {
-                state.errors.email = 'Please enter a valid email address.';
+                state.errors.email = 'يرجى إدخال عنوان بريد إلكتروني صالح.';
                 isValid = false;
             }
             if (state.id === '') {
                 if (!state.password) {
-                    state.errors.password = 'Password is required.';
+                    state.errors.password = 'كلمة المرور مطلوبة.';
                     isValid = false;
                 }
                 if (!state.confirmPassword) {
-                    state.errors.confirmPassword = 'Confirm Password is required.';
+                    state.errors.confirmPassword = 'تأكيد كلمة المرور مطلوب.';
                     isValid = false;
                 }
                 if (state.password && state.confirmPassword && state.password !== state.confirmPassword) {
-                    state.errors.confirmPassword = 'Password and Confirm Password must match.';
+                    state.errors.confirmPassword = 'كلمة المرور وتأكيد كلمة المرور يجب أن يتطابقا.';
                     isValid = false;
                 }
             }
@@ -156,10 +156,10 @@
             let isValid = true;
 
             if (!state.newPassword) {
-                state.errors.newPassword = 'New Password is required.';
+                state.errors.newPassword = 'كلمة المرور الجديدة مطلوبة.';
                 isValid = false;
             } else if (state.newPassword.length < 6) {
-                state.errors.newPassword = 'New Password must be at least 6 characters.';
+                state.errors.newPassword = 'كلمة المرور الجديدة يجب أن تتكون من 6 أحرف على الأقل.';
                 isValid = false;
             }
 
@@ -325,7 +325,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = state.id === '' ? 'Add User' : 'Edit User';
+                            state.mainTitle = state.id === '' ? 'إضافة مستخدم' : 'تعديل المستخدم';
                             state.id = response?.data?.content?.data.userId ?? '';
                             state.firstName = response?.data?.content?.data.firstName ?? '';
                             state.lastName = response?.data?.content?.data.lastName ?? '';
@@ -336,7 +336,7 @@
 
                             Swal.fire({
                                 icon: 'success',
-                                title: state.deleteMode ? 'Delete Successful' : 'Save Successful',
+                                title: state.deleteMode ? 'تم الحذف بنجاح' : 'تم الحفظ بنجاح',
                                 text: 'سيتم إغلاق النموذج...',
                                 timer: 2000,
                                 showConfirmButton: false
@@ -394,7 +394,7 @@
                         Swal.fire({
                             icon: 'success',
                             title: 'تم الحفظ بنجاح',
-                            text: 'Password has been updated.',
+                            text: 'تم تحديث كلمة المرور.',
                             timer: 2000,
                             showConfirmButton: false
                         });
@@ -486,13 +486,13 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'firstName', headerText: 'First Name', width: 150, minWidth: 150 },
-                        { field: 'lastName', headerText: 'Last Name', width: 150, minWidth: 150 },
-                        { field: 'email', headerText: 'Email', width: 150, minWidth: 150 },
-                        { field: 'emailConfirmed', headerText: 'Email Confirmed', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
-                        { field: 'isBlocked', headerText: 'Is Blocked', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
-                        { field: 'isDeleted', headerText: 'Is Deleted', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
-                        { field: 'createdAt', headerText: 'Created At', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'firstName', headerText: 'الاسم الأول', width: 150, minWidth: 150 },
+                        { field: 'lastName', headerText: 'اسم العائلة', width: 150, minWidth: 150 },
+                        { field: 'email', headerText: 'البريد الإلكتروني', width: 150, minWidth: 150 },
+                        { field: 'emailConfirmed', headerText: 'تأكيد البريد', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
+                        { field: 'isBlocked', headerText: 'محظور', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
+                        { field: 'isDeleted', headerText: 'محذوف', textAlign: 'Center', width: 150, minWidth: 150, type: 'boolean', displayAsCheckBox: true },
+                        { field: 'createdAt', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
@@ -501,8 +501,8 @@
                         { text: 'تعديل', tooltipText: 'تعديل', prefixIcon: 'e-edit', id: 'EditCustom' },
                         { text: 'حذف', tooltipText: 'حذف', prefixIcon: 'e-delete', id: 'DeleteCustom' },
                         { type: 'Separator' },
-                        { text: 'Change Password', tooltipText: 'Change Password', id: 'ChangePasswordCustom' },
-                        { text: 'Change Role', tooltipText: 'Change Role', id: 'ChangeRoleCustom' },
+                        { text: 'تغيير كلمة المرور', tooltipText: 'تغيير كلمة المرور', id: 'ChangePasswordCustom' },
+                        { text: 'تغيير الصلاحيات', tooltipText: 'تغيير الصلاحيات', id: 'ChangeRoleCustom' },
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {
@@ -536,7 +536,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add User';
+                            state.mainTitle = 'إضافة مستخدم';
                             resetFormState();
                             mainModal.obj.show();
                         }
@@ -545,7 +545,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit User';
+                                state.mainTitle = 'تعديل المستخدم';
                                 state.id = selectedRecord.id ?? '';
                                 state.firstName = selectedRecord.firstName ?? '';
                                 state.lastName = selectedRecord.lastName ?? '';
@@ -561,7 +561,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete User?';
+                                state.mainTitle = 'حذف المستخدم؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.firstName = selectedRecord.firstName ?? '';
                                 state.lastName = selectedRecord.lastName ?? '';
@@ -576,7 +576,7 @@
                         if (args.item.id === 'ChangePasswordCustom') {
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.changePasswordTitle = 'Change Password';
+                                state.changePasswordTitle = 'تغيير كلمة المرور';
                                 state.userId = selectedRecord.id ?? '';
                                 changePasswordModal.obj.show();
                             }
@@ -585,7 +585,7 @@
                         if (args.item.id === 'ChangeRoleCustom') {
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.changeRoleTitle = 'Change Roles';
+                                state.changeRoleTitle = 'تغيير الصلاحيات';
                                 state.userId = selectedRecord.id ?? '';
                                 await methods.populateSecondaryData(state.userId);
                                 secondaryGrid.refresh();
@@ -629,13 +629,13 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'roleName', headerText: 'Role', allowEditing: false, width: 200, minWidth: 200 },
-                        { field: 'accessGranted', headerText: 'Access Granted', textAlign: 'Center', width: 150, minWidth: 150, editType: 'booleanedit', displayAsCheckBox: true, type: 'boolean', allowEditing: true },
+                        { field: 'roleName', headerText: 'الصلاحية', allowEditing: false, width: 200, minWidth: 200 },
+                        { field: 'accessGranted', headerText: 'منح الصلاحية', textAlign: 'Center', width: 150, minWidth: 150, editType: 'booleanedit', displayAsCheckBox: true, type: 'boolean', allowEditing: true },
                     ],
                     toolbar: [
                         'ExcelExport',
                         { type: 'Separator' },
-                        'تعديل', 'Update', 'Cancel',
+                        'تعديل', 'تحديث', 'إلغاء',
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () {

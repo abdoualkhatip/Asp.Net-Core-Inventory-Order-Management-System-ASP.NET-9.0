@@ -25,17 +25,17 @@
                     <form id="MainForm">
                         <div class="card mb-3">
                             <div class="card-header">
-                                <h5>User Info</h5>
+                                <h5>معلومات المستخدم</h5>
                             </div>
                             <div class="card-body">
                                 <div class="row mb-2">
                                     <div class="col-md-6">
-                                        <label for="FirstName">First Name</label>
+                                        <label for="FirstName">الاسم الأول</label>
                                         <input ref="firstNameRef" v-model="state.firstName">
                                         <label class="text-danger">{{ state.errors.firstName }}</label>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="LastName">Last Name</label>
+                                        <label for="LastName">اسم العائلة</label>
                                         <input ref="lastNameRef" v-model="state.lastName">
                                         <label class="text-danger">{{ state.errors.lastName }}</label>
                                     </div>
@@ -43,14 +43,14 @@
 
                                 <div class="row mb-2">
                                     <div class="col-md-6">
-                                        <label for="Email">Email</label>
+                                        <label for="Email">البريد الإلكتروني</label>
                                         <input ref="emailRef" v-model="state.email">
                                         <label class="text-danger">{{ state.errors.email }}</label>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-check mt-4">
                                             <input v-model="state.emailConfirmed" id="EmailConfirmed" name="EmailConfirmed" type="checkbox" class="form-check-input">
-                                            <label for="EmailConfirmed" class="form-check-label">Email Confirmed</label>
+                                            <label for="EmailConfirmed" class="form-check-label">تأكيد البريد</label>
                                         </div>
                                     </div>
                                 </div>
@@ -59,13 +59,13 @@
                                     <div class="col-md-6">
                                         <div class="form-check">
                                             <input v-model="state.isBlocked" id="IsBlocked" name="IsBlocked" type="checkbox" class="form-check-input">
-                                            <label for="IsBlocked" class="form-check-label">Is Blocked</label>
+                                            <label for="IsBlocked" class="form-check-label">محظور</label>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-check">
                                             <input v-model="state.isDeleted" id="IsDeleted" name="IsDeleted" type="checkbox" class="form-check-input">
-                                            <label for="IsDeleted" class="form-check-label">Is Deleted</label>
+                                            <label for="IsDeleted" class="form-check-label">محذوف</label>
                                         </div>
                                     </div>
                                 </div>
@@ -74,18 +74,18 @@
 
                         <div id="PasswordCard" class="card" v-show="!state.id">
                             <div class="card-header">
-                                <h5>User Password</h5>
+                                <h5>كلمة مرور المستخدم</h5>
                             </div>
                             <div class="card-body">
                                 <div class="row mb-2">
                                     <div class="col-md-6">
-                                        <label for="Password">Password</label>
-                                        <input v-model="state.password" id="Password" name="Password" type="password" class="form-control" placeholder="Enter Password">
+                                        <label for="Password">كلمة المرور</label>
+                                        <input v-model="state.password" id="Password" name="Password" type="password" class="form-control" placeholder="أدخل كلمة المرور">
                                         <label class="text-danger">{{ state.errors.password }}</label>
                                     </div>
                                     <div class="col-md-6">
-                                        <label for="ConfirmPassword">Confirm Password</label>
-                                        <input v-model="state.confirmPassword" id="ConfirmPassword" name="ConfirmPassword" type="password" class="form-control" placeholder="Confirm Password">
+                                        <label for="ConfirmPassword">تأكيد كلمة المرور</label>
+                                        <input v-model="state.confirmPassword" id="ConfirmPassword" name="ConfirmPassword" type="password" class="form-control" placeholder="تأكيد كلمة المرور">
                                         <label class="text-danger">{{ state.errors.confirmPassword }}</label>
                                     </div>
                                 </div>
@@ -103,7 +103,7 @@
                             v-bind:disabled="state.isSubmitting">
                         <span class="spinner-border spinner-border-sm me-2" v-if="state.isSubmitting" role="status" aria-hidden="true"></span>
                         <span v-if="!state.isSubmitting">{{ state.deleteMode ? 'حذف' : 'حفظ' }}</span>
-                        <span v-else>{{ state.deleteMode ? 'Deleting...' : 'Saving...' }}</span>
+                        <span v-else>{{ state.deleteMode ? 'جار الحذف...' : 'جار الحفظ...' }}</span>
                     </button>
                 </div>
             </div>
@@ -124,12 +124,12 @@
                             <div class="col-md-12">
                                 <div class="card">
                                     <div class="card-header">
-                                        <h5>Password</h5>
+                                        <h5>كلمة المرور</h5>
                                     </div>
                                     <div class="card-body">
                                         <div class="mb-3">
-                                            <label for="NewPassword">New Password</label>
-                                            <input v-model="state.newPassword" id="NewPassword" name="NewPassword" type="password" class="form-control" placeholder="Enter new password">
+                                            <label for="NewPassword">كلمة المرور الجديدة</label>
+                                            <input v-model="state.newPassword" id="NewPassword" name="NewPassword" type="password" class="form-control" placeholder="أدخل كلمة المرور الجديدة">
                                             <label class="text-danger">{{ state.errors.newPassword }}</label>
                                         </div>
                                     </div>
@@ -147,7 +147,7 @@
                             v-bind:disabled="state.isChangePasswordSubmitting">
                         <span class="spinner-border spinner-border-sm me-2" v-if="state.isChangePasswordSubmitting" role="status" aria-hidden="true"></span>
                         <span v-if="!state.isChangePasswordSubmitting">حفظ</span>
-                        <span v-else>Saving...</span>
+                        <span v-else>جار الحفظ...</span>
                     </button>
                 </div>
             </div>
@@ -167,7 +167,7 @@
                         <div class="col-md-12">
                             <div class="card">
                                 <div class="card-header">
-                                    <h5>User Roles</h5>
+                                    <h5>صلاحيات المستخدم</h5>
                                 </div>
                                 <div class="card-body">
                                     <div class="row">

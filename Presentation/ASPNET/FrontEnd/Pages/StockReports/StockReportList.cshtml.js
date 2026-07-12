@@ -1,4 +1,4 @@
-﻿const App = {
+const App = {
     setup() {
         const state = Vue.reactive({
             mainData: []
@@ -74,12 +74,12 @@
                         {
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
-                        { field: 'warehouseName', headerText: 'Warehouse', width: 200 },
-                        { field: 'productName', headerText: 'Product Name', width: 200 },
-                        { field: 'productNumber', headerText: 'Product Number', width: 200 },
-                        { field: 'stock', headerText: 'Stock', width: 150, type: 'number', format: '+0.00;-0.00;0.00', textAlign: 'Right' },
+                        { field: 'warehouseName', headerText: 'المستودع', width: 200 },
+                        { field: 'productName', headerText: 'اسم المنتج', width: 200 },
+                        { field: 'productNumber', headerText: 'رقم المنتج', width: 200 },
+                        { field: 'stock', headerText: 'المخزون', width: 150, type: 'number', format: '+0.00;-0.00;0.00', textAlign: 'Right' },
                         { field: 'statusName', headerText: 'الحالة', width: 100 },
-                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     aggregates: [
                         {
@@ -87,7 +87,7 @@
                                 {
                                     type: 'Sum',
                                     field: 'stock',
-                                    groupCaptionTemplate: 'Stock: ${Sum}',
+                                    groupCaptionTemplate: 'المخزون: ${Sum}',
                                     format: 'N2'
                                 }
                             ]

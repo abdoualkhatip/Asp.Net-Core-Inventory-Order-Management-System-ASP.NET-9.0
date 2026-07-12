@@ -1,5 +1,35 @@
-﻿const App = {
+const App = {
     setup() {
+const moduleTranslations = {
+    'GoodsReceive': 'استلام مخزني',
+    'GoodsIssue': 'صرف مخزني',
+    'DeliveryOrder': 'أمر تسليم',
+    'SalesReturn': 'مرتجع مبيعات',
+    'PurchaseReturn': 'مرتجع مشتريات',
+    'TransferIn': 'وارد تحويل',
+    'TransferOut': 'صادر تحويل',
+    'PositiveAdjustment': 'زيادة مخزون',
+    'NegativeAdjustment': 'نقصان مخزون',
+    'Scrapping': 'إتلاف',
+    'StockCount': 'جرد مخزون'
+};
+        const state = Vue.reactive({
+            mainData: []
+        });
+
+        const mainGridRef = Vue.ref(null);
+
+        const services = {
+            getMainData: async () => {
+                try {
+                    const response = await AxiosManager.get('/InventoryTransaction/GetInventoryTransactionList', {});
+                    return response;
+                } catch (error) {
+                    throw error;
+                }
+            },
+        };
+};
         const state = Vue.reactive({
             mainData: []
         });
@@ -23,7 +53,8 @@
                 state.mainData = response?.data?.content?.data.map(item => ({
                     ...item,
                     createdAtUtc: new Date(item.createdAtUtc),
-                    movementDate: new Date(item.movementDate)
+                    movementDate: new Date(item.movementDate),
+                    moduleCode: moduleTranslations[item.moduleCode] || item.moduleCode
                 }));
             },
             onMainModalHidden: () => {
@@ -56,14 +87,14 @@
                         expandAll: true,
                         filters: [],
                         columns: [
-                            { name: 'moduleCode' },
+                            { name: 'moduleCode', caption: 'الوحدة' },
                         ],
                         rows: [
-                            { name: 'productName' },
-                            { name: 'warehouseName' }
+                            { name: 'productName', caption: 'اسم المنتج' },
+                            { name: 'warehouseName', caption: 'المستودع' }
                         ],
                         values: [
-                            { name: 'stock' }
+                            { name: 'stock', caption: 'المخزون' }
                         ],
                     },
                     showToolbar: true,

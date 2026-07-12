@@ -367,7 +367,7 @@
                         mainGrid.refresh();
 
                         if (!state.deleteMode) {
-                            state.mainTitle = 'Edit Scrapping';
+                            state.mainTitle = 'تعديل الإتلاف';
                             state.id = response?.data?.content?.data.id ?? '';
                             state.number = response?.data?.content?.data.number ?? '';
                             await methods.populateSecondaryData(state.id);
@@ -396,17 +396,17 @@
                     } else {
                         Swal.fire({
                             icon: 'error',
-                            title: state.deleteMode ? 'Delete Failed' : 'Save Failed',
-                            text: response.data.message ?? 'Please check your data.',
-                            confirmButtonText: 'Try Again'
+                            title: state.deleteMode ? 'فشل الحذف' : 'فشل الحفظ',
+                            text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                            confirmButtonText: 'حاول مرة أخرى'
                         });
                     }
                 } catch (error) {
                     Swal.fire({
                         icon: 'error',
-                        title: 'An Error Occurred',
-                        text: error.response?.data?.message ?? 'Please try again.',
-                        confirmButtonText: 'OK'
+                        title: 'حدث خطأ',
+                        text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                        confirmButtonText: 'حسناً'
                     });
                 } finally {
                     state.isSubmitting = false;
@@ -473,10 +473,10 @@
                             field: 'id', isPrimaryKey: true, headerText: 'Id', visible: false
                         },
                         { field: 'number', headerText: 'الرقم', width: 150, minWidth: 150 },
-                        { field: 'scrappingDate', headerText: 'Scrapping Date', width: 150, format: 'yyyy-MM-dd' },
-                        { field: 'warehouseName', headerText: 'Warehouse', width: 150, minWidth: 150 },
+                        { field: 'scrappingDate', headerText: 'تاريخ الإتلاف', width: 150, format: 'yyyy-MM-dd' },
+                        { field: 'warehouseName', headerText: 'المستودع', width: 150, minWidth: 150 },
                         { field: 'statusName', headerText: 'الحالة', width: 150, minWidth: 150 },
-                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 150, format: 'yyyy-MM-dd HH:mm' }
+                        { field: 'createdAtUtc', headerText: 'تاريخ الإنشاء', width: 170, format: 'yyyy-MM-dd HH:mm' }
                     ],
                     toolbar: [
                         'ExcelExport', 'Search',
@@ -519,7 +519,7 @@
 
                         if (args.item.id === 'AddCustom') {
                             state.deleteMode = false;
-                            state.mainTitle = 'Add Scrapping';
+                            state.mainTitle = 'إضافة إتلاف';
                             resetFormState();
                             state.showComplexDiv = false;
                             mainModal.obj.show();
@@ -529,7 +529,7 @@
                             state.deleteMode = false;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Edit Scrapping';
+                                state.mainTitle = 'تعديل الإتلاف';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.scrappingDate = selectedRecord.scrappingDate ? new Date(selectedRecord.scrappingDate) : null;
@@ -547,7 +547,7 @@
                             state.deleteMode = true;
                             if (mainGrid.obj.getSelectedRecords().length) {
                                 const selectedRecord = mainGrid.obj.getSelectedRecords()[0];
-                                state.mainTitle = 'Delete Scrapping?';
+                                state.mainTitle = 'حذف الإتلاف؟';
                                 state.id = selectedRecord.id ?? '';
                                 state.number = selectedRecord.number ?? '';
                                 state.scrappingDate = selectedRecord.scrappingDate ? new Date(selectedRecord.scrappingDate) : null;
@@ -606,7 +606,7 @@
                         },
                         {
                             field: 'productId',
-                            headerText: 'Product',
+                            headerText: 'المنتج',
                             width: 250,
                             validationRules: { required: true },
                             disableHtmlEncode: false,
@@ -646,7 +646,7 @@
                         },
                         {
                             field: 'movement',
-                            headerText: 'Movement',
+                            headerText: 'الحركة',
                             width: 200,
                             validationRules: {
                                 required: true,
@@ -678,7 +678,7 @@
                     toolbar: [
                         'ExcelExport',
                         { type: 'Separator' },
-                        'إضافة', 'تعديل', 'حذف', 'Update', 'Cancel',
+                        'إضافة', 'تعديل', 'حذف', 'تحديث', 'إلغاء',
                     ],
                     beforeDataBound: () => { },
                     dataBound: function () { },
@@ -723,17 +723,17 @@
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Save Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل الحفظ',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }
@@ -745,24 +745,24 @@
                                 if (response.data.code === 200) {
                                     Swal.fire({
                                         icon: 'success',
-                                        title: 'Update Successful',
+                                        title: 'تم التحديث بنجاح',
                                         timer: 2000,
                                         showConfirmButton: false
                                     });
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Update Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل التحديث',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }
@@ -781,17 +781,17 @@
                                 } else {
                                     Swal.fire({
                                         icon: 'error',
-                                        title: 'Delete Failed',
-                                        text: response.data.message ?? 'Please check your data.',
-                                        confirmButtonText: 'Try Again'
+                                        title: 'فشل الحذف',
+                                        text: response.data.message ?? 'يرجى التحقق من البيانات.',
+                                        confirmButtonText: 'حاول مرة أخرى'
                                     });
                                 }
                             } catch (error) {
                                 Swal.fire({
                                     icon: 'error',
-                                    title: 'An Error Occurred',
-                                    text: error.response?.data?.message ?? 'Please try again.',
-                                    confirmButtonText: 'OK'
+                                    title: 'حدث خطأ',
+                                    text: error.response?.data?.message ?? 'يرجى المحاولة مرة أخرى.',
+                                    confirmButtonText: 'حسناً'
                                 });
                             }
                         }
