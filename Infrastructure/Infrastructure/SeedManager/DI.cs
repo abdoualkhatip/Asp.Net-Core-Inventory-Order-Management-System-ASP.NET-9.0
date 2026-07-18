@@ -1,4 +1,4 @@
-﻿using Infrastructure.DataAccessManager.EFCore.Contexts;
+using Infrastructure.DataAccessManager.EFCore.Contexts;
 using Infrastructure.SeedManager.Demos;
 using Infrastructure.SeedManager.Systems;
 using Microsoft.Extensions.Configuration;
@@ -28,20 +28,21 @@ public static class DI
         var serviceProvider = scope.ServiceProvider;
 
         var context = serviceProvider.GetRequiredService<DataContext>();
-        if (!context.Roles.Any()) //if empty, thats mean never been seeded before
+        var roleSeeder = serviceProvider.GetRequiredService<RoleSeeder>();
+        roleSeeder.GenerateDataAsync().Wait();
+
+        var userAdminSeeder = serviceProvider.GetRequiredService<UserAdminSeeder>();
+        userAdminSeeder.GenerateDataAsync().Wait();
+
+        if (!context.Tax.Any()) // Reuse some other table to check if system data is completely empty. Or just rely on inner checks. Wait, companySeeder and systemWarehouseSeeder should have their own checks.
+        // Actually, let's keep context.Roles.Any() check just for company and warehouse:
+        if (!context.Warehouse.Any())
         {
-            var roleSeeder = serviceProvider.GetRequiredService<RoleSeeder>();
-            roleSeeder.GenerateDataAsync().Wait();
-
-            var userAdminSeeder = serviceProvider.GetRequiredService<UserAdminSeeder>();
-            userAdminSeeder.GenerateDataAsync().Wait();
-
             var companySeeder = serviceProvider.GetRequiredService<CompanySeeder>();
             companySeeder.GenerateDataAsync().Wait();
 
             var systemWarehouseSeeder = serviceProvider.GetRequiredService<SystemWarehouseSeeder>();
             systemWarehouseSeeder.GenerateDataAsync().Wait();
-
         }
 
         return host;

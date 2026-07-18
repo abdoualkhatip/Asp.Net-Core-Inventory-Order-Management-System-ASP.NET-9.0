@@ -1,4 +1,4 @@
-﻿using Domain.Entities;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Application.Common.Repositories;
@@ -42,5 +42,11 @@ public interface IEntityDbSet
     public DbSet<NegativeAdjustment> NegativeAdjustment { get; set; }
     public DbSet<PositiveAdjustment> PositiveAdjustment { get; set; }
     public DbSet<Scrapping> Scrapping { get; set; }
-}
 
+    public DbSet<Account> Account { get; set; }
+    public DbSet<JournalEntry> JournalEntry { get; set; }
+    public DbSet<JournalEntryLine> JournalEntryLine { get; set; }
+    public DbSet<Invoice> Invoice { get; set; }
+    public DbSet<Payment> Payment { get; set; }
+    public DbSet<Expense> Expense { get; set; }
+}

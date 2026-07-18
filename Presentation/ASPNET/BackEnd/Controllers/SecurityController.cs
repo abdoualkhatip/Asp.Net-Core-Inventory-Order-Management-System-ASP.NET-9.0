@@ -1,4 +1,4 @@
-﻿using Application.Features.SecurityManager.Commands;
+using Application.Features.SecurityManager.Commands;
 using Application.Features.SecurityManager.Queries;
 using ASPNET.BackEnd.Common.Base;
 using ASPNET.BackEnd.Common.Models;

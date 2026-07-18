@@ -1,0 +1,70 @@
+@page
+@{
+    ViewData["Title"] = "الأرباح والخسائر";
+}
+
+<div id="app" v-cloak>
+    <div class="row">
+        <div class="col-12">
+            <div class="card card-outline card-primary">
+                <div class="card-header">
+                    <h3 class="card-title">تقرير الأرباح والخسائر (Profit & Loss)</h3>
+                </div>
+                <div class="card-body">
+                    <div v-if="state.isLoading" class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+                    <div v-else class="table-responsive">
+                        <table class="table table-bordered table-striped text-end">
+                            <tbody>
+                                <tr class="table-primary">
+                                    <td colspan="2"><strong>الإيرادات (Revenues)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>إجمالي المبيعات</td>
+                                    <td><strong>{{ state.reportData.totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}</strong></td>
+                                </tr>
+                                <tr class="table-warning">
+                                    <td colspan="2"><strong>تكلفة البضاعة المباعة (Cost of Goods Sold)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>إجمالي المشتريات (تكلفة)</td>
+                                    <td><strong>{{ state.reportData.totalCostOfGoodsSold.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}</strong></td>
+                                </tr>
+                                <tr class="table-success">
+                                    <td><strong>إجمالي الربح (Gross Profit)</strong></td>
+                                    <td><strong>{{ state.reportData.grossProfit.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}</strong></td>
+                                </tr>
+                                <tr class="table-danger">
+                                    <td colspan="2"><strong>المصروفات التشغيلية (Operating Expenses)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>إجمالي المصروفات (رواتب، إيجار، إلخ)</td>
+                                    <td><strong>{{ state.reportData.totalExpenses.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}</strong></td>
+                                </tr>
+                                <tr class="table-info fs-4">
+                                    <td><strong>صافي الربح / الخسارة (Net Profit)</strong></td>
+                                    <td :class="{ 'text-success': state.reportData.netProfit > 0, 'text-danger': state.reportData.netProfit < 0 }">
+                                        <strong>{{ state.reportData.netProfit.toLocaleString(undefined, { minimumFractionDigits: 2 }) }}</strong>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer text-center">
+                    <button class="btn btn-primary" v-on:click="methods.loadReport">
+                        <i class="fas fa-sync-alt me-2"></i> تحديث التقرير
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/FrontEnd/Pages/FinancialReports/ProfitLoss.cshtml.js"></script>
+}
+

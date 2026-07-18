@@ -201,6 +201,43 @@ public static class NavigationTreeStructure
         },
         {
             "URL": "#",
+            "Name": "المحاسبة",
+            "IsModule": true,
+            "Children": [
+                {
+                    "URL": "/Accounts/AccountList",
+                    "Name": "شجرة الحسابات",
+                    "IsModule": false
+                },
+                {
+                    "URL": "/JournalEntries/JournalEntryList",
+                    "Name": "قيود اليومية",
+                    "IsModule": false
+                },
+                {
+                    "URL": "/Invoices/InvoiceList",
+                    "Name": "الفواتير",
+                    "IsModule": false
+                },
+                {
+                    "URL": "/Payments/PaymentList",
+                    "Name": "المدفوعات",
+                    "IsModule": false
+                },
+                {
+                    "URL": "/Expenses/ExpenseList",
+                    "Name": "المصروفات",
+                    "IsModule": false
+                },
+                {
+                    "URL": "/FinancialReports/ProfitLoss",
+                    "Name": "الأرباح والخسائر",
+                    "IsModule": false
+                }
+            ]
+        },
+        {
+            "URL": "#",
             "Name": "أدوات النظام",
             "IsModule": true,
             "Children": [   
