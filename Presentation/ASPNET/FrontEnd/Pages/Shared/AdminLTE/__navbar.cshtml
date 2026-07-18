@@ -1,32 +1,80 @@
-@{
-}
 
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
-    <!-- Left navbar links -->
+
+    <!-- Right side: Currency badge -->
     <ul class="navbar-nav">
-        <!-- Removed hamburger menu -->
+        <li class="nav-item d-flex align-items-center">
+            <span class="mt-0" id="topbarContent">
+                <i class="fas fa-coins me-1"></i> العملة: ---
+            </span>
+        </li>
     </ul>
 
-    <!-- Right navbar links -->
+    <!-- Left side: user menu -->
+    <ul class="navbar-nav mr-auto ml-auto mr-md-3">
+        <!-- Page title in center -->
+        <li class="nav-item d-none d-md-flex align-items-center">
+            <span class="navbar-page-title" id="navbarPageTitle">
+                <i class="fas fa-home me-2" style="color:#6366f1;"></i>
+                <span id="pageTitle">لوحة التحكم</span>
+            </span>
+        </li>
+    </ul>
 
-    <span class="mt-0" id="topbarContent">العملة: </span>
-    <ul class="navbar-nav ml-auto">
-        <li class="nav-item dropdown">
-            <a class="nav-link" data-toggle="dropdown" href="#">
-                <i class="fas fa-th-large"></i>
+    <ul class="navbar-nav ms-auto">
+        <!-- Notifications placeholder -->
+        <li class="nav-item">
+            <a class="nav-link navbar-icon-btn" href="#" title="الإشعارات">
+                <i class="fas fa-bell"></i>
             </a>
-            <div class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+        </li>
+
+        <!-- User dropdown -->
+        <li class="nav-item dropdown">
+            <a class="nav-link navbar-user-btn" data-toggle="dropdown" href="#" title="الحساب">
+                <i class="fas fa-user-circle"></i>
+                <span class="navbar-username d-none d-md-inline" id="navbarUserEmail">المستخدم</span>
+                <i class="fas fa-chevron-down navbar-chevron"></i>
+            </a>
+            <div class="dropdown-menu dropdown-menu-right dropdown-menu-lg">
+                <div class="dropdown-header">
+                    <i class="fas fa-user-circle me-2" style="color:#6366f1;"></i>
+                    <span id="dropdownUserEmail">المستخدم</span>
+                </div>
                 <div class="dropdown-divider"></div>
                 <a asp-area="" asp-page="/Profiles/MyProfile" class="dropdown-item">
-                    <i class="fas fa-users mr-2"></i> الملف الشخصي
+                    <i class="fas fa-id-card me-2" style="color:#6366f1;"></i>
+                    الملف الشخصي
+                </a>
+                <a asp-area="" asp-page="/Companies/CompanyList" class="dropdown-item">
+                    <i class="fas fa-building me-2" style="color:#10b981;"></i>
+                    إعدادات الشركة
                 </a>
                 <div class="dropdown-divider"></div>
                 <form class="form-inline" asp-area="" asp-page="/Accounts/Logout">
-                    <button type="submit" class="nav-link btn btn-link text-black dropdown-item"><i class="fas fa-lock mr-2"></i>تسجيل الخروج</button>
-
+                    <button type="submit" class="dropdown-item text-danger">
+                        <i class="fas fa-sign-out-alt me-2"></i>
+                        تسجيل الخروج
+                    </button>
                 </form>
                 <div class="dropdown-divider"></div>
             </div>
         </li>
     </ul>
 </nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        try {
+            // Set username in navbar
+            const email = StorageManager.getEmail();
+            if (email) {
+                const shortName = email.split('@@')[0];
+                const el1 = document.getElementById('navbarUserEmail');
+                const el2 = document.getElementById('dropdownUserEmail');
+                if (el1) el1.textContent = shortName;
+                if (el2) el2.textContent = email;
+            }
+        } catch(e) {}
+    });
+</script>

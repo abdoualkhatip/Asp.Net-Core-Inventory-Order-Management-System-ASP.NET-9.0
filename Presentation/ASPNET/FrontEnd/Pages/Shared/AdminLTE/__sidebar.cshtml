@@ -1,13 +1,15 @@
 @{
     var userEmail = "Loading...";
     var avatarUrl = "/noimage.png";
-    var appName = "WMS";
 }
 
 <aside class="main-sidebar sidebar-dark-primary elevation-4">
     <!-- Brand Logo -->
-    <a asp-area="" asp-page="/Dashboards/DefaultDashboard" class="brand-link d-flex justify-content-center align-items-center">
-        <span class="brand-text font-weight-light">@appName</span>
+    <a asp-area="" asp-page="/Dashboards/DefaultDashboard" class="brand-link d-flex align-items-center" style="padding: 14px 16px; text-decoration:none;">
+        <div class="brand-icon-wrap">
+            <i class="fas fa-chart-line"></i>
+        </div>
+        <span class="brand-text">نظام <strong>إدارة</strong> الأعمال</span>
     </a>
 
     <!-- Sidebar -->

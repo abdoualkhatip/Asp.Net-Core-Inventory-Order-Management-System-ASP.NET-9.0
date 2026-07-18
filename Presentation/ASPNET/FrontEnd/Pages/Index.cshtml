@@ -1,13 +1,37 @@
 @page
 @{
     Layout = "~/FrontEnd/Pages/Shared/_Layout.cshtml";
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "نظام إدارة المخزون والمبيعات";
 }
 
 <div class="lock-overlay">
-    <h1 class="lock-welcome">نظام إدارة المخزون والمبيعات</h1>
-    <a asp-area="" asp-page="/Accounts/Login" class="lock-login">
-        <i class="fas fa-lock lock-icon"></i>
-    </a>
+    <!-- Decorative orbs -->
+    <div class="lock-orb lock-orb-1"></div>
+    <div class="lock-orb lock-orb-2"></div>
+    <div class="lock-orb lock-orb-3"></div>
+
+    <!-- Glassmorphism card -->
+    <div class="lock-card">
+        <!-- Floating logo -->
+        <div class="lock-logo">
+            <i class="fas fa-chart-line"></i>
+        </div>
+
+        <!-- Title -->
+        <h1 class="lock-welcome">نظام إدارة المخزون</h1>
+        <p class="lock-subtitle">والمبيعات والمحاسبة</p>
+
+        <!-- Divider -->
+        <div class="lock-divider"></div>
+
+        <!-- Enter button -->
+        <a asp-area="" asp-page="/Accounts/Login" class="lock-login">
+            <i class="fas fa-sign-in-alt lock-icon"></i>
+            <span>الدخول إلى النظام</span>
+        </a>
+
+        <!-- Version -->
+        <p class="lock-version">v2.0 &nbsp;|&nbsp; نظام متكامل لإدارة الأعمال</p>
+    </div>
 </div>
 

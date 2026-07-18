@@ -1,46 +1,245 @@
-﻿<!-- Google Web Fonts -->
+<!-- Google Web Fonts: Tajawal (Modern Arabic) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 
 <!-- Icon Font Stylesheet -->
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
 <style>
+    /* ========== LANDING PAGE STYLES ========== */
 
+    * {
+        font-family: 'Tajawal', sans-serif;
+    }
+
+    /* Animated gradient background */
     .lock-overlay {
         position: fixed;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
-        background-color: #212529;
+        background: linear-gradient(135deg, #0f0c29, #1a1a4e, #24243e);
+        background-size: 400% 400%;
+        animation: gradientShift 10s ease infinite;
         display: flex;
-        justify-content: center; 
-        align-items: center; 
-        z-index: 9999; 
-        flex-direction: column; 
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    @@keyframes gradientShift {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    /* Floating particles background */
+    .lock-overlay::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background-image:
+            radial-gradient(circle, rgba(99, 102, 241, 0.15) 1px, transparent 1px),
+            radial-gradient(circle, rgba(139, 92, 246, 0.1) 1px, transparent 1px);
+        background-size: 50px 50px, 80px 80px;
+        animation: particleFloat 20s linear infinite;
+    }
+
+    @@keyframes particleFloat {
+        0%   { transform: translate(0, 0) rotate(0deg); }
+        100% { transform: translate(-50px, -50px) rotate(360deg); }
+    }
+
+    /* Glassmorphism card */
+    .lock-card {
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        padding: 60px 50px;
+        text-align: center;
+        box-shadow:
+            0 25px 50px rgba(0, 0, 0, 0.4),
+            0 0 80px rgba(99, 102, 241, 0.15),
+            inset 0 1px 0 rgba(255,255,255,0.1);
+        animation: cardEntrance 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        max-width: 420px;
+        width: 90%;
+    }
+
+    @@keyframes cardEntrance {
+        from {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    /* Logo icon */
+    .lock-logo {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @@keyframes logoFloat {
+        0%, 100% { transform: translateY(0px); }
+        50%       { transform: translateY(-8px); }
+    }
+
+    .lock-logo i {
+        font-size: 2rem;
+        color: #fff;
+    }
+
+    /* System title */
+    .lock-welcome {
+        color: #fff;
+        font-size: 1.6rem;
+        font-family: 'Tajawal', sans-serif;
+        font-weight: 700;
+        margin-bottom: 6px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        letter-spacing: -0.5px;
+    }
+
+    .lock-subtitle {
+        color: rgba(255,255,255,0.5);
+        font-size: 0.9rem;
+        font-family: 'Tajawal', sans-serif;
+        font-weight: 300;
+        margin-bottom: 40px;
+        letter-spacing: 0.5px;
+    }
+
+    /* Enter button */
+    .lock-login {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff !important;
+        text-decoration: none !important;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-family: 'Tajawal', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .lock-login::before {
+        content: '';
+        position: absolute;
+        top: 0; left: -100%;
+        width: 100%; height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+        transition: left 0.5s ease;
+    }
+
+    .lock-login:hover::before {
+        left: 100%;
+    }
+
+    .lock-login:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 15px 35px rgba(99, 102, 241, 0.55);
+        color: #fff !important;
+    }
+
+    .lock-login:active {
+        transform: translateY(0) scale(0.98);
     }
 
     .lock-icon {
-        font-size: 3em; 
-        color: #c2c7d0;
-        border: 2px solid #F6B53F;
-        border-radius: 10px; 
-        padding: 20px; 
+        font-size: 1.1rem;
+        color: #fff;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        background: none;
     }
 
-    .lock-welcome {
-        color: #c2c7d0;
-        font-size: 2em; 
-        font-family: Heebo, sans-serif; 
-        margin-bottom: 20px; 
+    /* Orbs decoration */
+    .lock-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(60px);
+        opacity: 0.3;
+        animation: orbPulse 6s ease-in-out infinite;
     }
 
+    .lock-orb-1 {
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, #6366f1, transparent);
+        top: -100px;
+        right: -100px;
+        animation-delay: 0s;
+    }
 
+    .lock-orb-2 {
+        width: 250px;
+        height: 250px;
+        background: radial-gradient(circle, #8b5cf6, transparent);
+        bottom: -80px;
+        left: -80px;
+        animation-delay: 3s;
+    }
 
+    .lock-orb-3 {
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, #06b6d4, transparent);
+        bottom: 30%;
+        right: 5%;
+        animation-delay: 1.5s;
+    }
 
+    @@keyframes orbPulse {
+        0%, 100% { transform: scale(1); opacity: 0.3; }
+        50%       { transform: scale(1.2); opacity: 0.5; }
+    }
 
+    /* Divider line */
+    .lock-divider {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6);
+        border-radius: 3px;
+        margin: 16px auto 32px;
+    }
 
+    /* Version badge */
+    .lock-version {
+        margin-top: 24px;
+        color: rgba(255,255,255,0.25);
+        font-size: 0.75rem;
+        font-family: 'Tajawal', sans-serif;
+    }
 </style>
